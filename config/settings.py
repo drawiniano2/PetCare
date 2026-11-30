@@ -36,6 +36,8 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "rest_framework",
+    "django_filters",
     # PETCARE 165R.357.9.245A
     "django.contrib.humanize",
     'recordatorios',
@@ -77,6 +79,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'config.context_processors.menu_solicitudes',
             ],
         },
     },
@@ -194,3 +197,104 @@ SECURE_PROXY_SSL_HEADER = (
 
 # PETCARE_LOGIN_ROLES_165R443
 LOGIN_REDIRECT_URL = "/petcare/"
+
+# PETCARE_LOCAL_V101
+# Configuracion exclusiva para desarrollo local.
+# AWS conserva su configuracion original.
+import os as _petcare_os
+
+if _petcare_os.getenv("PETCARE_LOCAL", "0") == "1":
+    FORCE_SCRIPT_NAME = None
+    STATIC_URL = "/static/"
+
+    LOGIN_URL = "/accounts/login/"
+    LOGIN_REDIRECT_URL = "/"
+    LOGOUT_REDIRECT_URL = "/"
+
+    SESSION_COOKIE_PATH = "/"
+    SESSION_COOKIE_SECURE = False
+
+    CSRF_COOKIE_PATH = "/"
+    CSRF_COOKIE_SECURE = False
+
+    SECURE_PROXY_SSL_HEADER = None
+
+
+# ==================================================
+# PETCARE_REST_CONFIG_V102
+# Configuracion inicial de la API REST
+# ==================================================
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "rest_framework.authentication.SessionAuthentication",
+    ],
+
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+        "api.permissions.PetCareModelPermissions",
+    ],
+
+    "DEFAULT_RENDERER_CLASSES": [
+        "rest_framework.renderers.JSONRenderer",
+    ],
+
+    "DEFAULT_PARSER_CLASSES": [
+        "rest_framework.parsers.JSONParser",
+    ],
+
+    "DEFAULT_FILTER_BACKENDS": [
+        "django_filters.rest_framework.DjangoFilterBackend",
+        "rest_framework.filters.SearchFilter",
+        "rest_framework.filters.OrderingFilter",
+    ],
+
+    "DEFAULT_PAGINATION_CLASS":
+        "rest_framework.pagination.PageNumberPagination",
+
+    "PAGE_SIZE": 20,
+}
+
+# FIN PETCARE_REST_CONFIG_V102
+
+
+# PETCARE_JWT_CONFIG_V115
+from datetime import timedelta as jwt_timedelta
+import os as jwt_os
+
+INSTALLED_APPS += [
+    "rest_framework_simplejwt.token_blacklist",
+]
+
+REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"] = [
+    "api.authentication.PetCareJWTAuthentication",
+    "rest_framework.authentication.SessionAuthentication",
+]
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": jwt_timedelta(minutes=15),
+    "REFRESH_TOKEN_LIFETIME": jwt_timedelta(days=1),
+
+    "ROTATE_REFRESH_TOKENS": True,
+    "BLACKLIST_AFTER_ROTATION": True,
+    "UPDATE_LAST_LOGIN": False,
+
+    "ALGORITHM": "HS256",
+    "SIGNING_KEY": jwt_os.environ["JWT_SIGNING_KEY"],
+
+    "AUTH_HEADER_TYPES": ("Bearer",),
+    "AUTH_HEADER_NAME": "HTTP_AUTHORIZATION",
+
+    "USER_ID_FIELD": "id",
+    "USER_ID_CLAIM": "user_id",
+
+    "AUTH_TOKEN_CLASSES": (
+        "rest_framework_simplejwt.tokens.AccessToken",
+    ),
+
+    "CHECK_REVOKE_TOKEN": True,
+}
+
+# FIN PETCARE_JWT_CONFIG_V115
+
+# PETCARE_JWT_INTEGRATION_V114

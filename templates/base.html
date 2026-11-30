@@ -20,7 +20,7 @@
     <title>{% block title %}PetCare{% endblock %}</title>
 
 
-    <link rel="stylesheet" href="{% static 'css/petcare.css' %}?v=165R3579122">
+    <link rel="stylesheet" href="{% static 'css/petcare.css' %}?v=PETCARE_PREMIUM_V217">
 
 
 </head>
@@ -62,27 +62,83 @@
 
 
 
-            <div class="menu-title">MENÚ PRINCIPAL</div>
+
+<div class="menu-title pc-tree-toolbar">
+    <span>MENÚ PRINCIPAL</span>
+    <div class="pc-tree-global-actions">
+        <button type="button" id="pc-expand-all"
+                title="Expandir todas las ramas"
+                aria-label="Expandir todas las ramas">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 6 5 5 5-5 m-10 7 5 5 5-5"/>
+            </svg>
+        </button>
+        <button type="button" id="pc-collapse-all"
+                title="Contraer todas las ramas"
+                aria-label="Contraer todas las ramas">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 11 5-5 5 5 m-10 7 5-5 5 5"/>
+            </svg>
+        </button>
+    </div>
+</div>
 
 
 
 
 
-            <nav class="sidebar-nav" aria-label="Menú principal">
 
-
+<!-- PETCARE_TREE_V201 -->
+<!-- PETCARE_MENU_BADGES_V215 -->
+<nav class="sidebar-nav pc-tree" aria-label="Menu principal">
+<div class="pc-tree-group pc-tree-dashboard">
                 <a href="{% url 'dashboard' %}" class="nav-link{% if request.resolver_match.url_name == 'dashboard' %} active{% endif %}"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-8h6v8"/></svg></span><span>Panel principal</span></a>
+</div>
 
                 {% if request.user.is_staff and perms.accounts.view_solicitudacceso %}
+<div class="pc-tree-group pc-tree-acceso">
+<div class="pc-tree-parent-row" style="position:relative;width:100%;"><div class="pc-tree-heading">Control de acceso</div>
+        {% if request.user.is_staff and perms.accounts.view_solicitudacceso %}
+        <button type="button"
+                class="pc-tree-toggle"
+                aria-controls="pc-tree-branch-acceso"
+                aria-expanded="true"
+                aria-label="Contraer Control de acceso"
+                title="Contraer Control de acceso"
+                style="position:absolute;right:5px;top:50%;
+                       transform:translateY(-50%);
+                       width:28px;height:30px;padding:0;
+                       display:flex;align-items:center;
+                       justify-content:center;
+                       background:transparent;border:0;
+                       color:var(--pc-color);
+                       cursor:pointer;z-index:5;">
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </button>
+        {% endif %}
+    </div>
+<div class="pc-tree-children" id="pc-tree-branch-acceso">
                 <!-- PETCARE 165R.354.1 - ACCESOS -->
                 <a href="{% url 'solicitudes_acceso_lista' %}"
                    class="nav-link petcare-submenu{% if request.resolver_match.url_name == 'solicitudes_acceso_lista' or request.resolver_match.url_name == 'solicitudes_acceso_revisar' or request.resolver_match.url_name == 'solicitudes_acceso_activar' %} active{% endif %}">
                     <span class="nav-icon">🔐</span>
                     <span>Solicitudes de acceso</span>
+{% if petcare_menu_contadores.acceso %}<span class="pc-tree-counter" title="Solicitudes pendientes" aria-label="{{ petcare_menu_contadores.acceso }} solicitudes pendientes">{{ petcare_menu_contadores.acceso }}</span>{% endif %}
                 </a>
+</div>
+</div>
                 {% endif %}
 
-
+<div class="pc-tree-group pc-tree-tutores">
                 {% if perms.tutores.view_tutor %}
 
 
@@ -90,17 +146,45 @@
 
 
                 {% endif %}
+</div>
 
-
+<div class="pc-tree-group pc-tree-mascotas">
                 {% if perms.mascotas.view_mascota %}
 
 
-                <a href="{% url 'mascotas:lista' %}" class="nav-link{% if request.resolver_match.namespace == 'mascotas' and request.resolver_match.url_name != 'solicitudes_lista' and request.resolver_match.url_name != 'solicitudes_revisar' %} active{% endif %}"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="4"/><circle cx="5" cy="9" r="1.5"/><circle cx="10" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="20" cy="9" r="1.5"/></svg></span><span>Mascotas</span></a>
+                <div class="pc-tree-parent-row" style="position:relative;width:100%;"><a href="{% url 'mascotas:lista' %}" class="nav-link{% if request.resolver_match.namespace == 'mascotas' and request.resolver_match.url_name != 'solicitudes_lista' and request.resolver_match.url_name != 'solicitudes_revisar' %} active{% endif %}"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="4"/><circle cx="5" cy="9" r="1.5"/><circle cx="10" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="20" cy="9" r="1.5"/></svg></span><span>Mascotas</span></a>
+        {% if user.is_active and perms.mascotas.view_solicitudmascota %}
+        <button type="button"
+                class="pc-tree-toggle"
+                aria-controls="pc-tree-branch-mascotas"
+                aria-expanded="true"
+                aria-label="Contraer Mascotas"
+                title="Contraer Mascotas"
+                style="position:absolute;right:5px;top:50%;
+                       transform:translateY(-50%);
+                       width:28px;height:30px;padding:0;
+                       display:flex;align-items:center;
+                       justify-content:center;
+                       background:transparent;border:0;
+                       color:var(--pc-color);
+                       cursor:pointer;z-index:5;">
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </button>
+        {% endif %}
+    </div>
 
 
                 {% endif %}
-
-
+<div class="pc-tree-children" id="pc-tree-branch-mascotas">
                 {# PETCARE_PASO_152_SOLICITUDES #}
                 {% if user.is_active and perms.mascotas.view_solicitudmascota %}
                 <a href="{% url 'mascotas:solicitudes_lista' %}"
@@ -120,13 +204,59 @@
                         </svg>
                     </span>
                     <span>Solicitudes de mascotas</span>
+{% if petcare_menu_contadores.mascotas %}<span class="pc-tree-counter" title="Solicitudes pendientes" aria-label="{{ petcare_menu_contadores.mascotas }} solicitudes pendientes">{{ petcare_menu_contadores.mascotas }}</span>{% endif %}
                 </a>
                 {% endif %}
+</div>
+</div>
 
+<div class="pc-tree-group pc-tree-veterinarios">
                 {% if perms.veterinarios.view_veterinario %}
 
 
-                <a href="{% url 'veterinarios:lista' %}" class="nav-link{% if request.resolver_match.namespace == 'veterinarios' %} active{% endif %}"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg></span><span>Veterinarios</span></a>
+                <div class="pc-tree-parent-row" style="position:relative;width:100%;"><a href="{% url 'veterinarios:lista' %}" class="nav-link{% if request.resolver_match.namespace == 'veterinarios' %} active{% endif %}"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg></span><span>Veterinarios</span></a>
+        {% if perms.horarios.view_horario %}
+        <button type="button"
+                class="pc-tree-toggle"
+                aria-controls="pc-tree-branch-veterinarios"
+                aria-expanded="true"
+                aria-label="Contraer Veterinarios"
+                title="Contraer Veterinarios"
+                style="position:absolute;right:5px;top:50%;
+                       transform:translateY(-50%);
+                       width:28px;height:30px;padding:0;
+                       display:flex;align-items:center;
+                       justify-content:center;
+                       background:transparent;border:0;
+                       color:var(--pc-color);
+                       cursor:pointer;z-index:5;">
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </button>
+        {% endif %}
+    </div>
+                {% endif %}
+<div class="pc-tree-children" id="pc-tree-branch-veterinarios">
+                {% if perms.horarios.view_horario %}
+
+
+                <a href="{% url 'horarios:lista' %}" class="nav-link{% if request.resolver_match.namespace == 'horarios' %} active{% endif %}"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span><span>Horarios veterinarios</span></a>
+
+
+                {% endif %}
+</div>
+</div>
+
+                {% if perms.veterinarios.view_veterinario %}
+<div class="pc-tree-group pc-tree-estetica">
                 <!-- PETCARE 165R.357.9.227 - MENU DESPLEGABLE -->
 {% if perms.citas.view_personalservicio or perms.citas.view_horariopersonalservicio or perms.citas.view_servicio %}
 <details class="pc-menu-estetica"
@@ -162,38 +292,55 @@
     </div>
 </details>
 {% endif %}
-
-
-
+</div>
                 {% endif %}
-
-
-                {% if perms.horarios.view_horario %}
-
-
-                <a href="{% url 'horarios:lista' %}" class="nav-link{% if request.resolver_match.namespace == 'horarios' %} active{% endif %}"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span><span>Horarios veterinarios</span></a>
-
-
-                {% endif %}
-
 
                 {% if perms.citas.view_cita %}
-
-
-                <a href="{% url 'citas:lista' %}" class="nav-link{% if request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'lista' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'disponibilidad' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'nueva' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'editar' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'cambiar_estado' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'archivar' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'restaurar' %} active{% endif %}"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span><span>Citas</span></a>
+<div class="pc-tree-group pc-tree-citas">
+                <div class="pc-tree-parent-row" style="position:relative;width:100%;"><a href="{% url 'citas:lista' %}" class="nav-link{% if request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'lista' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'disponibilidad' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'nueva' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'editar' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'cambiar_estado' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'archivar' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'restaurar' %} active{% endif %}"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span><span>Citas</span></a>
+        {% if request.user.is_staff and perms.citas.view_solicitudcita %}
+        <button type="button"
+                class="pc-tree-toggle"
+                aria-controls="pc-tree-branch-citas"
+                aria-expanded="true"
+                aria-label="Contraer Citas"
+                title="Contraer Citas"
+                style="position:absolute;right:5px;top:50%;
+                       transform:translateY(-50%);
+                       width:28px;height:30px;padding:0;
+                       display:flex;align-items:center;
+                       justify-content:center;
+                       background:transparent;border:0;
+                       color:var(--pc-color);
+                       cursor:pointer;z-index:5;">
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </button>
+        {% endif %}
+    </div>
+<div class="pc-tree-children" id="pc-tree-branch-citas">
                 {% if request.user.is_staff and perms.citas.view_solicitudcita %}
                 <!-- PETCARE 165R.353.2 - SOLICITUDES CITAS -->
                 <a href="{% url 'citas:solicitudes_lista' %}"
                    class="nav-link petcare-submenu{% if request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'solicitudes_lista' or request.resolver_match.namespace == 'citas' and request.resolver_match.url_name == 'solicitudes_detalle' %} active{% endif %}">
                     <span class="nav-icon">📋</span>
                     <span>Solicitudes de citas</span>
+{% if petcare_menu_contadores.citas %}<span class="pc-tree-counter" title="Solicitudes pendientes" aria-label="{{ petcare_menu_contadores.citas }} solicitudes pendientes">{{ petcare_menu_contadores.citas }}</span>{% endif %}
                 </a>
                 {% endif %}
-
-
+</div>
+</div>
                 {% endif %}
 
-
+<div class="pc-tree-group pc-tree-historial">
                 {% if perms.historial_clinico.view_fichaclinica %}
 
 
@@ -201,7 +348,9 @@
 
 
                 {% endif %}
+</div>
 
+<div class="pc-tree-group pc-tree-recordatorios">
                 {% if perms.recordatorios.view_vacuna and perms.recordatorios.view_controlveterinario %}
 
                 <a href="{% url 'recordatorios_lista' %}"
@@ -220,10 +369,9 @@
                 </a>
 
                 {% endif %}
-
-
-
-            </nav>
+</div>
+</nav>
+<!-- FIN PETCARE_TREE_V201 -->
 
 
 
@@ -405,6 +553,424 @@
     padding: 9px 11px;
 }
 </style>
+
+
+<!-- PETCARE_TREE_PERSISTENCE_V205 -->
+<script>
+(function () {
+    const menu = document.querySelector(".sidebar .pc-tree");
+
+    if (!menu) return;
+
+    const scrollKey = "petcare.tree.scroll.v205";
+    const openKey = "petcare.tree.estetica.v205";
+
+    const estetica = menu.querySelector(".pc-menu-estetica");
+
+    function guardarPosicion() {
+        try {
+            sessionStorage.setItem(
+                scrollKey,
+                String(menu.scrollTop)
+            );
+        } catch (error) {}
+    }
+
+    function restaurarPosicion() {
+        try {
+            const posicion = sessionStorage.getItem(scrollKey);
+
+            if (posicion !== null) {
+                menu.scrollTop = Number(posicion) || 0;
+            }
+        } catch (error) {}
+    }
+
+    if (estetica) {
+        try {
+            const estado = sessionStorage.getItem(openKey);
+
+            if (estetica.querySelector(".nav-link.active")) {
+                estetica.open = true;
+            } else if (estado !== null) {
+                estetica.open = estado === "true";
+            }
+        } catch (error) {}
+
+        estetica.addEventListener("toggle", function () {
+            try {
+                sessionStorage.setItem(
+                    openKey,
+                    String(estetica.open)
+                );
+            } catch (error) {}
+
+            guardarPosicion();
+        });
+    }
+
+    restaurarPosicion();
+
+    requestAnimationFrame(function () {
+        restaurarPosicion();
+    });
+
+    menu.addEventListener(
+        "scroll",
+        guardarPosicion,
+        { passive: true }
+    );
+
+    menu.addEventListener("click", function (event) {
+        if (event.target.closest("a.nav-link")) {
+            guardarPosicion();
+        }
+    });
+
+    window.addEventListener("pagehide", guardarPosicion);
+})();
+</script>
+<!-- FIN PETCARE_TREE_PERSISTENCE_V205 -->
+
+
+
+<!-- PETCARE_TREE_EXPANSION_V213 -->
+<script>
+(function () {
+    const menu = document.querySelector(".sidebar .pc-tree");
+
+    if (!menu) return;
+
+    const scrollKey = "petcare.tree.scroll.v205";
+
+    let posicion = menu.scrollTop;
+
+    try {
+        const guardado = sessionStorage.getItem(scrollKey);
+
+        if (guardado !== null) {
+            posicion = Number(guardado) || 0;
+        }
+    } catch (error) {}
+
+    menu.querySelectorAll(".pc-tree-toggle").forEach(function (boton) {
+
+        const rama = document.getElementById(
+            boton.getAttribute("aria-controls")
+        );
+
+        if (!rama || !rama.querySelector("a.nav-link")) {
+            boton.hidden = true;
+            boton.style.setProperty("display", "none", "important");
+            return;
+        }
+
+        const cabecera = boton.parentElement;
+
+        const padre = cabecera.querySelector(
+            ".nav-link, .pc-tree-heading"
+        );
+
+        const nombre = rama.id.replace("pc-tree-branch-", "");
+        const clave = "petcare.tree.branch." + nombre;
+
+        const titulo = padre.textContent.trim();
+
+        padre.style.paddingRight = "36px";
+
+        let abierto = true;
+
+        try {
+            const estado = sessionStorage.getItem(clave);
+
+            if (estado !== null) {
+                abierto = estado === "true";
+            }
+        } catch (error) {}
+
+        if (rama.querySelector(".nav-link.active")) {
+            abierto = true;
+        }
+
+        function actualizar() {
+            rama.style.setProperty(
+                "display",
+                abierto ? "flex" : "none",
+                "important"
+            );
+
+            boton.setAttribute("aria-expanded", String(abierto));
+
+            boton.setAttribute(
+                "aria-label",
+                (abierto ? "Contraer " : "Expandir ") + titulo
+            );
+
+            boton.title = boton.getAttribute("aria-label");
+
+            boton.querySelector("svg").style.transform =
+                abierto ? "rotate(0deg)" : "rotate(-90deg)";
+
+            boton.style.color =
+                padre.classList.contains("active")
+                ? "#FFFFFF"
+                : "var(--pc-color)";
+        }
+
+        boton.addEventListener("click", function () {
+            abierto = !abierto;
+            actualizar();
+
+            try {
+                sessionStorage.setItem(clave, String(abierto));
+            } catch (error) {}
+        });
+
+        actualizar();
+    });
+
+    menu.scrollTop = posicion;
+
+    requestAnimationFrame(function () {
+        menu.scrollTop = posicion;
+    });
+
+})();
+</script>
+<!-- FIN PETCARE_TREE_EXPANSION_V213 -->
+
+<!-- PETCARE_COLLAPSED_COUNTERS_V216 -->
+<script>
+(function () {
+    const menu = document.querySelector(".sidebar .pc-tree");
+
+    if (!menu) return;
+
+    const ramas = ["acceso", "mascotas", "citas"];
+
+    ramas.forEach(function (nombre) {
+
+        const id = "pc-tree-branch-" + nombre;
+        const rama = document.getElementById(id);
+
+        const boton = menu.querySelector(
+            '.pc-tree-toggle[aria-controls="' + id + '"]'
+        );
+
+        if (!rama || !boton || boton.hidden) return;
+
+        const contador = rama.querySelector(
+            ".pc-tree-counter"
+        );
+
+        if (!contador) return;
+
+        const origen = contador.parentElement;
+
+        const padre = boton.parentElement.querySelector(
+            ".nav-link, .pc-tree-heading"
+        );
+
+        if (!padre) return;
+
+        function sincronizar() {
+
+            const abierto =
+                boton.getAttribute("aria-expanded") === "true";
+
+            if (abierto) {
+                origen.appendChild(contador);
+                contador.classList.remove(
+                    "pc-tree-counter-parent"
+                );
+            } else {
+                padre.appendChild(contador);
+                contador.classList.add(
+                    "pc-tree-counter-parent"
+                );
+            }
+        }
+
+        const observador = new MutationObserver(
+            sincronizar
+        );
+
+        observador.observe(boton, {
+            attributes: true,
+            attributeFilter: ["aria-expanded"]
+        });
+
+        sincronizar();
+    });
+})();
+</script>
+<!-- FIN PETCARE_COLLAPSED_COUNTERS_V216 -->
+
+
+
+
+<!-- PETCARE_TREE_GLOBAL_V214 -->
+
+<style>
+.sidebar .pc-tree-toolbar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.pc-tree-toolbar > span {
+    white-space: nowrap;
+}
+
+.pc-tree-global-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.sidebar .pc-tree-global-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    margin: 0;
+    background: #FAF7F1;
+    color: #17364B;
+    border: 1px solid #C9C1B4;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms;
+}
+
+.sidebar .pc-tree-global-actions button:hover {
+    background: #17364B;
+    color: white;
+}
+
+.sidebar .pc-tree-global-actions button:focus-visible {
+    outline: 2px solid #147F79;
+    outline-offset: 2px;
+}
+
+.sidebar .pc-tree-global-actions svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.sidebar .pc-tree .pc-estetica-chevron {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-left: auto;
+    color: #7653A2;
+    transform: none !important;
+}
+
+.sidebar .pc-tree .pc-estetica-chevron::after {
+    content: none !important;
+}
+
+.sidebar .pc-tree .pc-estetica-chevron svg {
+    width: 17px;
+    height: 17px;
+    fill: none !important;
+    stroke: currentColor !important;
+    transform: rotate(-90deg);
+}
+
+.sidebar .pc-tree .pc-menu-estetica[open]
+.pc-estetica-chevron svg {
+    transform: rotate(0deg);
+}
+</style>
+
+<script>
+(function () {
+    const menu = document.querySelector(".sidebar .pc-tree");
+    if (!menu) return;
+
+    const estetica = menu.querySelector(".pc-menu-estetica");
+
+    if (estetica) {
+        const flecha = estetica.querySelector(
+            'summary > span[aria-hidden="true"]:last-child'
+        );
+
+        if (flecha) {
+            flecha.classList.add("pc-estetica-chevron");
+            flecha.innerHTML = `
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>`;
+        }
+    }
+
+    function cambiar(abrir) {
+        const posicion = menu.scrollTop;
+
+        menu.querySelectorAll(".pc-tree-toggle")
+            .forEach(function (boton) {
+                if (boton.hidden) return;
+
+                const abierto =
+                    boton.getAttribute("aria-expanded") === "true";
+
+                if (abierto !== abrir) {
+                    boton.click();
+                }
+            });
+
+        if (estetica) {
+            estetica.open = abrir;
+
+            try {
+                sessionStorage.setItem(
+                    "petcare.tree.estetica.v205",
+                    String(abrir)
+                );
+            } catch (error) {}
+        }
+
+        menu.scrollTop = Math.min(
+            posicion,
+            Math.max(0, menu.scrollHeight - menu.clientHeight)
+        );
+
+        try {
+            sessionStorage.setItem(
+                "petcare.tree.scroll.v205",
+                String(menu.scrollTop)
+            );
+        } catch (error) {}
+    }
+
+    document.getElementById("pc-expand-all")
+        .addEventListener("click", () => cambiar(true));
+
+    document.getElementById("pc-collapse-all")
+        .addEventListener("click", () => cambiar(false));
+
+})();
+</script>
+
+<!-- FIN PETCARE_TREE_GLOBAL_V214 -->
 
 </body>
 

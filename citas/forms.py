@@ -69,6 +69,32 @@ class CitaForm(forms.ModelForm):
         )
 
         self.fields["mascota"].empty_label = "Seleccione una mascota"
+        # PETCARE 165R.357.9.327 - SERVICIOS AGRUPADOS
+        from django.forms.models import ModelChoiceIteratorValue
+
+        campo_servicio = self.fields["servicio"]
+        servicios = list(campo_servicio.queryset.order_by(
+            "categoria", "nombre"
+        ))
+
+        grupos = [
+            ("Servicios médicos", "MEDICO"),
+            ("Estética e higiene", "ESTETICA"),
+        ]
+
+        opciones = [("", "Seleccione un servicio")]
+
+        for titulo, categoria in grupos:
+            elementos = [
+                (str(item.pk), item.nombre)
+                for item in servicios
+                if item.categoria == categoria
+            ]
+            if elementos:
+                opciones.append((titulo, elementos))
+
+        campo_servicio.widget = forms.Select(choices=opciones)
+
         self.fields["servicio"].empty_label = "Seleccione un servicio"
         self.fields["veterinario"].empty_label = "Seleccione un veterinario"
         self.fields["personal_servicio"].empty_label = (

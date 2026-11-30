@@ -1,5 +1,6 @@
 # PETCARE_MIDDLEWARE_PASSWORD_165R432
 from django.shortcuts import redirect
+from django.http import JsonResponse
 from django.urls import resolve, Resolver404
 from django.conf import settings
 
@@ -46,6 +47,24 @@ class CambioPasswordObligatorioMiddleware:
                     if coincidencia is not None
                     else None
                 )
+
+                # PETCARE_MIDDLEWARE_REST_V120
+                if (
+                    coincidencia is not None
+                    and "api_v1" in coincidencia.namespaces
+                ):
+                    return JsonResponse(
+                        {
+                            "detail": (
+                                "Debe completar el cambio "
+                                "obligatorio de password."
+                            ),
+                            "code": (
+                                "cambio_password_obligatorio"
+                            ),
+                        },
+                        status=403,
+                    )
 
                 permitidas = {
                     "cambiar_password_obligatorio",

@@ -1,4 +1,4 @@
-﻿"""
+"""
 
 URL configuration for config project.
 
@@ -40,6 +40,9 @@ from config.views import dashboard, panel_personal
 
 
 urlpatterns = [
+    # PETCARE_API_ROUTING_V1071
+    path("api/v1/", include("api.urls")),
+
     path("recordatorios/", include("recordatorios.urls")),
 
     path("personal/", panel_personal, name="panel_personal"),
