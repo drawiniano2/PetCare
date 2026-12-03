@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% load static %}
+
+{# PETCARE_VETERINARIOS_FORM_REST_V1271 #}
 
 {% block title %}{{ titulo }} | PetCare{% endblock %}
 {% block section_title %}Gestión de Veterinarios{% endblock %}
@@ -8,7 +11,7 @@
 <!-- PETCARE 165R.346.4 - FORMULARIO BAUHAUS -->
 
 {# PETCARE 165R.355.5 - ENCABEZADO UNIFICADO #}
-{% include "components/encabezado_bauhaus.html" with titulo="{{ titulo }}" subtitulo="Registro y administración de profesionales de PetCare." %}
+{% include "components/encabezado_bauhaus.html" with titulo=titulo subtitulo="Registro y administración de profesionales de PetCare." %}
 
 
 <!-- PETCARE 165R.346.7 - FORMULARIO CONTINUO -->
@@ -49,8 +52,38 @@
         </div>
     </header>
 
-    <form method="post" novalidate>
+    <form method="post" novalidate
+
+        {% if user.is_active and user.is_superuser %}
+
+            {% if veterinario %}
+
+                {% if perms.veterinarios.change_veterinario %}
+                    data-petcare-veterinario-editar="true"
+                    data-veterinario-id="{{ veterinario.pk }}"
+                    data-ruta-detalle="{% url 'veterinarios:detalle' 0 %}"
+                {% endif %}
+
+            {% else %}
+
+                {% if perms.veterinarios.add_veterinario %}
+                    data-petcare-veterinario-crear="true"
+                    data-ruta-detalle="{% url 'veterinarios:detalle' 0 %}"
+                {% endif %}
+
+            {% endif %}
+
+        {% endif %}
+    >
         {% csrf_token %}
+
+        {% if user.is_active and user.is_superuser %}
+        <div data-rest-form-mensaje
+             class="veterinarios-v17-alerta veterinarios-rest-form-mensaje"
+             role="alert"
+             aria-live="polite"
+             hidden></div>
+        {% endif %}
 
         {% if formulario.non_field_errors %}
             <div class="veterinarios-v17-alerta">
@@ -441,5 +474,60 @@
 
 /* FIN PETCARE 165R.346.8D */
 </style>
+
+
+<style>
+
+    .veterinarios-v3467 [hidden] {
+        display: none !important;
+    }
+
+    .veterinarios-rest-form-mensaje {
+        margin-bottom: 18px;
+        padding: 12px 16px;
+        background: #FBECE8;
+        color: #963B32;
+        border: 1px solid #E5B8B0;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .veterinarios-v3467 input[aria-invalid="true"] {
+        border-color: #C94B3F !important;
+        outline: 1px solid #C94B3F;
+    }
+
+    .veterinarios-v3467 [data-rest-field-error] {
+        color: #A63E35;
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+    .veterinarios-v3467-guardar:disabled {
+        opacity: .65;
+        cursor: not-allowed;
+    }
+
+</style>
+
+{% if user.is_active and user.is_superuser %}
+
+    {% if veterinario %}
+
+        {% if perms.veterinarios.change_veterinario %}
+        <script src="{% static 'js/petcare-veterinarios.js' %}?v=1.2.71" defer></script>
+        <script src="{% static 'js/petcare-veterinarios-formulario.js' %}?v=1.2.71" defer></script>
+        {% endif %}
+
+    {% else %}
+
+        {% if perms.veterinarios.add_veterinario %}
+        <script src="{% static 'js/petcare-veterinarios.js' %}?v=1.2.71" defer></script>
+        <script src="{% static 'js/petcare-veterinarios-formulario.js' %}?v=1.2.71" defer></script>
+        {% endif %}
+
+    {% endif %}
+
+{% endif %}
 
 {% endblock %}

@@ -196,7 +196,22 @@
 {# PETCARE 165R.355.5 - ENCABEZADO UNIFICADO #}
 {% include "components/encabezado_bauhaus.html" with titulo="Ficha de la mascota" subtitulo="Información general del paciente veterinario." %}
 
-<section class="panel ficha-mascota-v15">
+{# PETCARE_MASCOTAS_DETALLE_REST_V1270 #}
+
+<section class="panel ficha-mascota-v15"
+    {% if user.is_active and user.is_superuser and perms.mascotas.view_mascota %}
+        data-petcare-mascota-detalle="true"
+        data-mascota-id="{{ mascota.pk }}"
+        data-tutor-id="{{ mascota.tutor.pk }}"
+        data-imagen-perro="{% static 'img/petcare_perro_bauhaus_v15.png' %}"
+    {% endif %}
+>
+
+    {% if user.is_active and user.is_superuser %}
+    <div data-rest-detalle-mensaje
+         role="status"
+         hidden></div>
+    {% endif %}
 
     <div class="mascota-v15-cabecera">
 
@@ -214,18 +229,18 @@
 
         <div class="mascota-v15-identidad">
 
-            <h2>{{ mascota.nombre }}</h2>
+            <h2 data-rest-campo="nombre">{{ mascota.nombre }}</h2>
 
-            <p>
+            <p data-rest-campo="identidad">
                 {{ mascota.get_especie_display }}
                 · {{ mascota.raza|default:"Raza no registrada" }}
                 · {{ mascota.get_sexo_display }}
             </p>
 
             {% if mascota.activo %}
-                <span class="estado-cita estado-programada">Activo</span>
+                <span class="estado-cita estado-programada" data-rest-campo="estado">Activo</span>
             {% else %}
-                <span class="estado-cita estado-cancelada">Inactivo</span>
+                <span class="estado-cita estado-cancelada" data-rest-campo="estado">Inactivo</span>
             {% endif %}
 
         </div>
@@ -240,7 +255,7 @@
 
         <div class="mascota-v15-dato">
             <span>Fecha de nacimiento</span>
-            <strong>
+            <strong data-rest-campo="fecha_nacimiento">
                 {{ mascota.fecha_nacimiento|date:"d/m/Y"|default:"No registrada" }}
             </strong>
         </div>
@@ -248,13 +263,13 @@
           <!-- PETCARE 165R.344.7C - EDAD -->
           <div class="mascota-v15-dato">
               <span>Edad</span>
-              <strong>{{ mascota.edad_mascota }}</strong>
+              <strong data-rest-campo="edad_mascota">{{ mascota.edad_mascota }}</strong>
           </div>
 
 
         <div class="mascota-v15-dato">
             <span>Peso</span>
-            <strong>
+            <strong data-rest-campo="peso">
                 {% if mascota.peso %}
                     {{ mascota.peso }} kg
                 {% else %}
@@ -265,17 +280,17 @@
 
         <div class="mascota-v15-dato">
             <span>Color</span>
-            <strong>{{ mascota.color|default:"No registrado" }}</strong>
+            <strong data-rest-campo="color">{{ mascota.color|default:"No registrado" }}</strong>
         </div>
 
         <div class="mascota-v15-dato">
             <span>Microchip</span>
-            <strong>{{ mascota.microchip|default:"No registrado" }}</strong>
+            <strong data-rest-campo="microchip">{{ mascota.microchip|default:"No registrado" }}</strong>
         </div>
 
         <div class="mascota-v15-dato">
             <span>Fecha de registro</span>
-            <strong>{{ mascota.fecha_registro|date:"d/m/Y H:i" }}</strong>
+            <strong data-rest-campo="fecha_registro">{{ mascota.fecha_registro|date:"d/m/Y H:i" }}</strong>
         </div>
 
     </div>
@@ -287,7 +302,7 @@
     <div class="mascota-v15-tutor">
 
         <div>
-            <strong>
+            <strong data-rest-campo="tutor_nombre_completo">
                 {{ mascota.tutor.nombre }}
                 {{ mascota.tutor.apellido }}
             </strong>
@@ -309,7 +324,7 @@
 
     <h3 class="mascota-v15-subtitulo">Observaciones</h3>
 
-    <p class="mascota-v15-observaciones">
+    <p class="mascota-v15-observaciones" data-rest-campo="observaciones">
         {{ mascota.observaciones|default:"No existen observaciones registradas."|linebreaksbr }}
     </p>
 
@@ -330,6 +345,40 @@
     </div>
 
 </section>
+
+{% if user.is_active and user.is_superuser and perms.mascotas.view_mascota %}
+
+<script src="{% static 'js/petcare-mascotas.js' %}?v=1.2.68"
+        defer></script>
+
+<script src="{% static 'js/petcare-mascotas-detalle.js' %}?v=1.2.70"
+        defer></script>
+
+{% endif %}
+
+<style>
+/* PETCARE FICHA REST V1.2.70 */
+
+.ficha-mascota-v15 [data-rest-detalle-mensaje] {
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    background: #f5eee3;
+    border: 1px solid #d6ac57;
+    border-radius: 8px;
+    color: #615c56;
+    font-size: 14px;
+}
+
+.ficha-mascota-v15 [data-rest-detalle-mensaje][hidden] {
+    display: none !important;
+}
+
+.ficha-mascota-v15 [data-rest-campo="observaciones"] {
+    overflow-wrap: anywhere;
+}
+</style>
+
+{# FIN PETCARE_MASCOTAS_DETALLE_REST_V1270 #}
 
 
 <style>

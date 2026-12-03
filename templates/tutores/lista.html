@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Tutores | PetCare{% endblock %}
 {% block section_title %}Gestión de Tutores{% endblock %}
@@ -149,7 +150,15 @@
 {# PETCARE 165R.355.5 - ENCABEZADO UNIFICADO #}
 {% include "components/encabezado_bauhaus.html" with titulo="Gestión de Tutores" subtitulo="Registro y consulta de responsables de mascotas." %}
 
-<section class="panel tutores-listado-bauhaus">
+{# PETCARE_TUTORES_TEMPLATE_V1233 #}
+<section class="panel tutores-listado-bauhaus"
+    {% if user.is_active and user.is_superuser %}
+    data-petcare-tutores-rest="true"
+    data-ruta-detalle="{% url 'tutores:detalle' 0 %}"
+    data-ruta-editar="{% url 'tutores:editar' 0 %}"
+    data-puede-editar="{% if perms.tutores.change_tutor %}true{% else %}false{% endif %}"
+    {% endif %}
+>
 
     <div class="tutores-cabecera">
     <h2 class="panel-title tutores-total">Tutores registrados: <span class="tutores-total-numero">{{ total_tutores }}</span></h2>
@@ -172,6 +181,13 @@
         <button type="submit">Buscar</button>
         <a href="{% url 'tutores:lista' %}">Limpiar</a>
     </form>
+
+    {% if user.is_active and user.is_superuser %}
+    <p data-rest-mensaje
+       role="status"
+       aria-live="polite"
+       hidden></p>
+{% endif %}
 
     <div class="table-responsive">
         <table class="data-table">
@@ -223,7 +239,48 @@
         </table>
     </div>
 
+{% if user.is_active and user.is_superuser %}
+
+    <nav data-rest-paginacion
+         aria-label="Paginacion de tutores"
+         hidden>
+
+        <div class="tutores-busqueda"
+             style="margin-top:16px;margin-bottom:0;">
+
+            <button type="button"
+                    data-rest-anterior
+                    disabled>
+                Anterior
+            </button>
+
+            <span data-rest-pagina>
+                P&aacute;gina 1
+            </span>
+
+            <button type="button"
+                    data-rest-siguiente
+                    disabled>
+                Siguiente
+            </button>
+
+        </div>
+
+    </nav>
+
+{% endif %}
+
 </section>
+
+{% if user.is_active and user.is_superuser %}
+
+<script src="{% static 'js/petcare-tutores.js' %}?v=1.2.31"
+        defer></script>
+
+<script src="{% static 'js/petcare-tutores-lista.js' %}?v=1.2.32"
+        defer></script>
+
+{% endif %}
 
 {% endblock %}
 

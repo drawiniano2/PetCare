@@ -1,4 +1,5 @@
 from django import forms
+from django.utils import timezone
 
 from tutores.models import Tutor
 from .models import Mascota, SolicitudMascota
@@ -76,6 +77,33 @@ class MascotaForm(forms.ModelForm):
                 campo.widget.attrs["class"] = "mascota-v16-check"
             else:
                 campo.widget.attrs["class"] = "mascota-v16-input"
+
+    # PETCARE_MASCOTAS_SEGURIDAD_V1270
+
+    def clean_tutor(self):
+        tutor = self.cleaned_data.get("tutor")
+
+        if self.instance.pk and tutor:
+            if tutor.pk != self.instance.tutor_id:
+                raise forms.ValidationError(
+                    "La transferencia de titularidad debe "
+                    "realizarse mediante el procedimiento "
+                    "de vinculacion autorizado."
+                )
+
+        return tutor
+
+    def clean_fecha_nacimiento(self):
+        valor = self.cleaned_data.get("fecha_nacimiento")
+
+        if valor and valor > timezone.localdate():
+            raise forms.ValidationError(
+                "La fecha de nacimiento no puede ser futura."
+            )
+
+        return valor
+
+    # FIN PETCARE_MASCOTAS_SEGURIDAD_V1270
 
     def clean_microchip(self):
         microchip = self.cleaned_data.get("microchip")

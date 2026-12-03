@@ -33,6 +33,31 @@ class MicrochipField(serializers.CharField):
 
 class MascotaSerializer(serializers.ModelSerializer):
 
+    # PETCARE_MASCOTAS_SERIALIZER_V1269
+
+    tutor_nombre_completo = serializers.SerializerMethodField()
+
+    especie_display = serializers.CharField(
+        source="get_especie_display",
+        read_only=True,
+    )
+
+    sexo_display = serializers.CharField(
+        source="get_sexo_display",
+        read_only=True,
+    )
+
+    def get_tutor_nombre_completo(self, obj):
+        return " ".join(
+            parte.strip()
+            for parte in (
+                obj.tutor.nombre or "",
+                obj.tutor.apellido or "",
+            )
+            if parte.strip()
+        )
+
+
     tutor = serializers.PrimaryKeyRelatedField(
         queryset=Tutor.objects.filter(activo=True)
     )
@@ -80,12 +105,18 @@ class MascotaSerializer(serializers.ModelSerializer):
             "activo",
             "fecha_registro",
             "edad_mascota",
+            "tutor_nombre_completo",
+            "especie_display",
+            "sexo_display",
         ]
 
         read_only_fields = [
             "id",
             "fecha_registro",
             "edad_mascota",
+            "tutor_nombre_completo",
+            "especie_display",
+            "sexo_display",
         ]
 
         extra_kwargs = {

@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% load static %}
+
+{# PETCARE_VETERINARIOS_LISTA_REST_V1271 #}
 
 {% block title %}Veterinarios | PetCare{% endblock %}
 {% block section_title %}Gestión de Veterinarios{% endblock %}
@@ -8,12 +11,19 @@
 {# PETCARE 165R.355.5 - ENCABEZADO UNIFICADO #}
 {% include "components/encabezado_bauhaus.html" with titulo="Gestión de Veterinarios" subtitulo="Consulta y administración del equipo profesional de PetCare." %}
 
-<section class="panel veterinarios-v17">
+<section class="panel veterinarios-v17"
+    {% if user.is_active and user.is_superuser %}
+        data-petcare-veterinarios-rest="true"
+        data-ruta-detalle="{% url 'veterinarios:detalle' 0 %}"
+        data-ruta-editar="{% url 'veterinarios:editar' 0 %}"
+        data-puede-editar="{% if perms.veterinarios.change_veterinario %}true{% else %}false{% endif %}"
+    {% endif %}
+>
 
     <div class="veterinarios-v17-encabezado">
         <div>
             <h2>Equipo veterinario</h2>
-            <p>{{ total_veterinarios }} profesionales encontrados</p>
+            <p data-rest-total>{{ total_veterinarios }} profesionales encontrados</p>
         </div>
 
         {% if perms.veterinarios.add_veterinario %}
@@ -35,14 +45,24 @@
 
         <button type="submit">Buscar</button>
 
-        {% if busqueda %}
-            <a href="{% url 'veterinarios:lista' %}">Limpiar</a>
-        {% endif %}
+        <a href="{% url 'veterinarios:lista' %}"
+               data-rest-limpiar
+               {% if not busqueda %}hidden{% endif %}>
+                Limpiar
+            </a>
     </form>
 
 
 
 <!-- PETCARE 165R.345.7 - FICHAS HORIZONTALES -->
+
+{% if user.is_active and user.is_superuser %}
+<div data-rest-mensaje
+     class="veterinarios-rest-mensaje"
+     role="status"
+     aria-live="polite"
+     hidden></div>
+{% endif %}
 
 <div class="veterinarios-v3457-lista">
 
@@ -306,6 +326,25 @@
 /* FIN PETCARE 165R.345.7 */
 </style>
 
+{% if user.is_active and user.is_superuser %}
+<nav data-rest-paginacion
+     class="veterinarios-rest-paginacion"
+     aria-label="Paginacion de veterinarios"
+     hidden>
+
+    <button type="button" data-rest-anterior disabled>
+        Anterior
+    </button>
+
+    <span data-rest-pagina>Pagina 1</span>
+
+    <button type="button" data-rest-siguiente disabled>
+        Siguiente
+    </button>
+
+</nav>
+{% endif %}
+
 </section>
 
 
@@ -534,5 +573,61 @@
 
 /* FIN PETCARE 165R.345.11 */
 </style>
+
+
+<style>
+    .veterinarios-v17 [hidden] {
+        display: none !important;
+    }
+
+    .veterinarios-rest-mensaje {
+        margin: 12px 0;
+        padding: 12px 16px;
+        border-radius: 8px;
+        background: #F1F5F9;
+        color: #193451;
+        font-size: 14px;
+    }
+
+    .veterinarios-rest-paginacion {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .veterinarios-rest-paginacion button {
+        background: #193451;
+        color: #FFFFFF;
+        border: 1px solid #193451;
+        border-radius: 8px;
+        padding: 9px 16px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .veterinarios-rest-paginacion button:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+    }
+
+    .veterinarios-rest-paginacion button:focus-visible {
+        outline: 3px solid #D9AC50;
+        outline-offset: 3px;
+    }
+
+    .veterinarios-rest-paginacion span {
+        color: #193451;
+        font-weight: 600;
+    }
+</style>
+
+{% if user.is_active and user.is_superuser %}
+<script src="{% static 'js/petcare-veterinarios.js' %}?v=1.2.71" defer></script>
+<script src="{% static 'js/petcare-veterinarios-lista.js' %}?v=1.2.71" defer></script>
+{% endif %}
 
 {% endblock %}

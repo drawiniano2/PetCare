@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Gestión de Mascotas | PetCare{% endblock %}
 {% block section_title %}Gestión de Mascotas{% endblock %}
@@ -120,13 +121,62 @@
 }
 
 /* FIN PETCARE 165R.342.3A */
+
+/* PETCARE MASCOTAS REST V1.2.69 */
+
+.mascotas-v14 [data-rest-mensaje] {
+    padding: 10px 14px;
+    margin: 0 0 14px;
+    border: 1px solid #c5dce9;
+    border-radius: 8px;
+    background: #e3eff7;
+    color: #193451;
+    font-size: 14px;
+}
+
+.mascotas-v14 [data-rest-paginacion] {
+    margin-top: 18px;
+}
+
+.mascotas-v14 .mascotas-rest-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.mascotas-v14 [data-rest-pagina] {
+    color: #193451;
+    font-weight: 600;
+}
+
+.mascotas-v14 .mascotas-rest-controles button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.mascotas-v14 [hidden] {
+    display: none !important;
+}
+
+/* FIN PETCARE MASCOTAS REST V1.2.69 */
+
 </style>
 
 
 {# PETCARE 165R.355.5 - ENCABEZADO UNIFICADO #}
 {% include "components/encabezado_bauhaus.html" with titulo="Gestión de Mascotas" subtitulo="Registro y consulta de pacientes veterinarios." %}
 
-<section class="panel mascotas-v14">
+{# PETCARE_MASCOTAS_REST_V1269 #}
+
+<section class="panel mascotas-v14"
+    {% if user.is_active and user.is_superuser %}
+    data-petcare-mascotas-rest="true"
+    data-ruta-detalle="{% url 'mascotas:detalle' 0 %}"
+    data-ruta-tutor="{% url 'tutores:detalle' 0 %}"
+    {% endif %}
+>
 
     <div class="mascotas-v14-encabezado mascota-v16-listado-encabezado">
         <h2 class="panel-title">
@@ -159,6 +209,13 @@
             Limpiar
         </a>
     </form>
+
+    {% if user.is_active and user.is_superuser %}
+    <p data-rest-mensaje
+       role="status"
+       aria-live="polite"
+       hidden></p>
+    {% endif %}
 
     <div class="table-responsive">
         <table class="data-table">
@@ -240,7 +297,51 @@
         </table>
     </div>
 
+    {% if user.is_active and user.is_superuser %}
+
+    <nav data-rest-paginacion
+         aria-label="Paginacion de mascotas"
+         hidden>
+
+        <div class="mascotas-rest-controles">
+
+            <button type="button"
+                    class="tutor-btn-secondary"
+                    data-rest-anterior
+                    disabled>
+                Anterior
+            </button>
+
+            <span data-rest-pagina>
+                P&aacute;gina 1
+            </span>
+
+            <button type="button"
+                    class="tutor-btn-secondary"
+                    data-rest-siguiente
+                    disabled>
+                Siguiente
+            </button>
+
+        </div>
+
+    </nav>
+
+    {% endif %}
+
 </section>
+
+{% if user.is_active and user.is_superuser %}
+
+<script src="{% static 'js/petcare-mascotas.js' %}?v=1.2.68"
+        defer></script>
+
+<script src="{% static 'js/petcare-mascotas-lista.js' %}?v=1.2.69"
+        defer></script>
+
+{% endif %}
+
+{# FIN PETCARE_MASCOTAS_REST_V1269 #}
 
 {% endblock %}
 

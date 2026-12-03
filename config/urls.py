@@ -32,6 +32,8 @@ Including another URLconf
 
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
+# PETCARE_LOGOUT_ROUTING_V1228
+from api.session_views import PetCareLogoutView
 
 from django.urls import include, path
 
@@ -57,7 +59,7 @@ urlpatterns = [
     ),
     path(
         "accounts/logout/",
-        auth_views.LogoutView.as_view(
+        PetCareLogoutView.as_view(
         ),
         name="petcare_logout",
     ),

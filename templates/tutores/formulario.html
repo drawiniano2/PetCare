@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}{{ titulo }} | PetCare{% endblock %}
 {% block section_title %}Gestión de Tutores{% endblock %}
@@ -112,12 +113,27 @@
 
 
 {# PETCARE 165R.355.5 - ENCABEZADO UNIFICADO #}
-{% include "components/encabezado_bauhaus.html" with titulo="{{ titulo }}" subtitulo="Complete los datos del responsable de la mascota." %}
+{% include "components/encabezado_bauhaus.html" with titulo=titulo subtitulo="Complete los datos del responsable de la mascota." %}
 
 <section class="panel tutor-form-panel">
 
-    <form method="post" class="tutor-form">
+    {# PETCARE_TUTORES_FORM_REST_V1253 #}
+    <form method="post" class="tutor-form"
+        {% if user.is_active and user.is_superuser and perms.tutores.add_tutor and not formulario.instance.pk %}
+        data-petcare-tutor-crear="true"
+        {% elif user.is_active and user.is_superuser and perms.tutores.change_tutor and formulario.instance.pk %}
+        data-petcare-tutor-editar="true"
+        data-tutor-id="{{ formulario.instance.pk }}"
+        {% endif %}
+    >
         {% csrf_token %}
+
+        {% if user.is_active and user.is_superuser and perms.tutores.add_tutor and not formulario.instance.pk or user.is_active and user.is_superuser and perms.tutores.change_tutor and formulario.instance.pk %}
+            <div class="tutor-form-errors"
+                 data-rest-form-mensaje
+                 role="alert"
+                 hidden></div>
+        {% endif %}
 
         {% if formulario.non_field_errors %}
             <div class="tutor-form-errors">
@@ -165,5 +181,13 @@
     </form>
 
 </section>
+
+{% if user.is_active and user.is_superuser and perms.tutores.add_tutor and not formulario.instance.pk or user.is_active and user.is_superuser and perms.tutores.change_tutor and formulario.instance.pk %}
+
+<script src="{% static 'js/petcare-tutores.js' %}?v=1.2.31" defer></script>
+
+<script src="{% static 'js/petcare-tutores-formulario.js' %}?v=1.2.52" defer></script>
+
+{% endif %}
 
 {% endblock %}

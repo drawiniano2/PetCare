@@ -1,4 +1,7 @@
 {% extends "base.html" %}
+{% load static %}
+
+{# PETCARE_VETERINARIOS_DETALLE_REST_V1271 #}
 
 {% block title %}Ficha veterinaria | PetCare{% endblock %}
 {% block section_title %}Gestión de Veterinarios{% endblock %}
@@ -18,7 +21,12 @@
     {% else %}
         veterinarios-v3473-azul
     {% endif %}
-    ">
+    "
+    {% if user.is_active and user.is_superuser and perms.veterinarios.view_veterinario %}
+        data-petcare-veterinario-detalle="true"
+        data-veterinario-id="{{ veterinario.pk }}"
+    {% endif %}
+>
 
     <div class="veterinarios-v172-perfil">
         <div class="veterinarios-v172-avatar"
@@ -39,16 +47,24 @@
         </div>
 
         <div class="veterinarios-v172-identidad">
-            <h2>{{ veterinario.nombre }} {{ veterinario.apellido }}</h2>
-            <p>{{ veterinario.especialidad }}</p>
+            <h2 data-rest-campo="nombre_completo">{{ veterinario.nombre }} {{ veterinario.apellido }}</h2>
+            <p data-rest-campo="identidad">{{ veterinario.especialidad }}</p>
 
             {% if veterinario.activo %}
-                <span class="veterinarios-v17-estado activo">Activo</span>
+                <span data-rest-campo="estado" class="veterinarios-v17-estado activo">Activo</span>
             {% else %}
-                <span class="veterinarios-v17-estado inactivo">Inactivo</span>
+                <span data-rest-campo="estado" class="veterinarios-v17-estado inactivo">Inactivo</span>
             {% endif %}
         </div>
     </div>
+
+    {% if user.is_active and user.is_superuser and perms.veterinarios.view_veterinario %}
+    <div data-rest-detalle-mensaje
+         class="veterinarios-rest-detalle-mensaje"
+         role="status"
+         aria-live="polite"
+         hidden></div>
+    {% endif %}
 
     <h3 class="veterinarios-v172-subtitulo">
         Antecedentes profesionales
@@ -58,32 +74,32 @@
 
         <div class="veterinarios-v172-dato">
             <span>RUT</span>
-            <strong>{{ veterinario.rut }}</strong>
+            <strong data-rest-campo="rut">{{ veterinario.rut }}</strong>
         </div>
 
         <div class="veterinarios-v172-dato">
             <span>Registro profesional</span>
-            <strong>{{ veterinario.numero_registro }}</strong>
+            <strong data-rest-campo="numero_registro">{{ veterinario.numero_registro }}</strong>
         </div>
 
         <div class="veterinarios-v172-dato">
             <span>Especialidad</span>
-            <strong>{{ veterinario.especialidad }}</strong>
+            <strong data-rest-campo="especialidad">{{ veterinario.especialidad }}</strong>
         </div>
 
         <div class="veterinarios-v172-dato">
             <span>Fecha de registro</span>
-            <strong>{{ veterinario.fecha_registro|date:"d/m/Y" }}</strong>
+            <strong data-rest-campo="fecha_registro">{{ veterinario.fecha_registro|date:"d/m/Y" }}</strong>
         </div>
 
         <div class="veterinarios-v172-dato">
             <span>Teléfono</span>
-            <strong>{{ veterinario.telefono }}</strong>
+            <strong data-rest-campo="telefono">{{ veterinario.telefono }}</strong>
         </div>
 
         <div class="veterinarios-v172-dato">
             <span>Correo electrónico</span>
-            <strong>{{ veterinario.correo }}</strong>
+            <strong data-rest-campo="correo">{{ veterinario.correo }}</strong>
         </div>
 
     </div>
@@ -337,5 +353,28 @@
 
 /* FIN PETCARE 165R.347.8 */
 </style>
+
+
+<style>
+
+    .veterinarios-v172-ficha [hidden] {
+        display: none !important;
+    }
+
+    .veterinarios-rest-detalle-mensaje {
+        margin: 16px 0;
+        padding: 12px 16px;
+        border-radius: 8px;
+        background: #F1F5F9;
+        color: #193451;
+        font-size: 14px;
+    }
+
+</style>
+
+{% if user.is_active and user.is_superuser and perms.veterinarios.view_veterinario %}
+<script src="{% static 'js/petcare-veterinarios.js' %}?v=1.2.71" defer></script>
+<script src="{% static 'js/petcare-veterinarios-detalle.js' %}?v=1.2.71" defer></script>
+{% endif %}
 
 {% endblock %}

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}{{ titulo }} | PetCare{% endblock %}
 {% block section_title %}Gestión de Mascotas{% endblock %}
@@ -168,11 +169,47 @@
 }
 
 /* FIN PETCARE 165R.343.2 */
+
+/* PETCARE FORMULARIOS REST V1.2.70 */
+
+.mascota-v16-panel [data-rest-form-mensaje] {
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    background: #fff0ed;
+    border: 1px solid #dfb4aa;
+    border-radius: 8px;
+    color: #913d30;
+    font-weight: 600;
+}
+
+.mascota-v16-panel [data-rest-form-mensaje][hidden] {
+    display: none !important;
+}
+
+.mascota-v16-panel [aria-invalid="true"] {
+    border-color: #b54c3c !important;
+    outline-color: #b54c3c !important;
+}
+
+.mascota-v16-panel select:disabled {
+    background: #eee9e1;
+    color: #615c56;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.mascota-v16-panel button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+/* FIN PETCARE FORMULARIOS REST V1.2.70 */
+
 </style>
 
 
 {# PETCARE 165R.355.5 - ENCABEZADO UNIFICADO #}
-{% include "components/encabezado_bauhaus.html" with titulo="{{ titulo }}" subtitulo="{{ subtitulo }}" %}
+{% include "components/encabezado_bauhaus.html" with titulo=titulo subtitulo=subtitulo %}
 
 <section class="panel mascota-v16-panel">
 
@@ -181,8 +218,28 @@
         <p>Complete los campos obligatorios para guardar la ficha.</p>
     </div>
 
-    <form method="post" class="mascota-v16-formulario">
+    {# PETCARE_MASCOTAS_FORM_REST_V1270 #}
+
+    <form method="post" class="mascota-v16-formulario"
+        {% if user.is_active and user.is_superuser %}
+            {% if es_edicion and perms.mascotas.change_mascota %}
+                data-petcare-mascota-editar="true"
+                data-mascota-id="{{ mascota.pk }}"
+                data-ruta-detalle="{% url 'mascotas:detalle' 0 %}"
+            {% elif not es_edicion and perms.mascotas.add_mascota %}
+                data-petcare-mascota-crear="true"
+                data-ruta-detalle="{% url 'mascotas:detalle' 0 %}"
+            {% endif %}
+        {% endif %}
+    >
         {% csrf_token %}
+
+        {% if user.is_active and user.is_superuser %}
+        <div class="mascota-v16-errores"
+             data-rest-form-mensaje
+             role="alert"
+             hidden></div>
+        {% endif %}
 
         {% if formulario.non_field_errors %}
         <div class="mascota-v16-errores">
@@ -257,5 +314,17 @@
     </form>
 
 </section>
+
+{% if user.is_active and user.is_superuser %}
+
+<script src="{% static 'js/petcare-mascotas.js' %}?v=1.2.68"
+        defer></script>
+
+<script src="{% static 'js/petcare-mascotas-formulario.js' %}?v=1.2.70"
+        defer></script>
+
+{% endif %}
+
+{# FIN PETCARE_MASCOTAS_FORM_REST_V1270 #}
 
 {% endblock %}

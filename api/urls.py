@@ -72,3 +72,34 @@ urlpatterns = [
 ] + router.urls
 
 # FIN PETCARE_JWT_ROUTES_V115
+
+
+# PETCARE_SESSION_ROUTES_V1222
+
+from django.urls import path
+
+from api.session_views import (
+    emitir_access,
+    renovar_access,
+    revocar_sesion,
+)
+
+urlpatterns = list(urlpatterns) + [
+    path(
+        "auth/session/access/",
+        emitir_access,
+        name="session_access",
+    ),
+    path(
+        "auth/session/refresh/",
+        renovar_access,
+        name="session_refresh",
+    ),
+    path(
+        "auth/session/revoke/",
+        revocar_sesion,
+        name="session_revoke",
+    ),
+]
+
+# FIN PETCARE_SESSION_ROUTES_V1222

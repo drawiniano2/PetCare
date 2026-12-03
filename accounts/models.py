@@ -111,3 +111,55 @@ class SolicitudAcceso(models.Model):
             f"{self.get_tipo_cuenta_display()} - "
             f"{self.get_estado_display()}"
         )
+
+
+# PETCARE_SESION_JWT_V1211
+
+class SesionJWT(models.Model):
+
+    sesion = models.OneToOneField(
+        "sessions.Session",
+        on_delete=models.CASCADE,
+        primary_key=True,
+        related_name="petcare_jwt",
+    )
+
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="sesiones_jwt",
+    )
+
+    refresh_token = models.TextField(
+        editable=False,
+    )
+
+    fecha_expiracion = models.DateTimeField(
+        db_index=True,
+    )
+
+    fecha_creacion = models.DateTimeField(
+        auto_now_add=True,
+    )
+
+    fecha_actualizacion = models.DateTimeField(
+        auto_now=True,
+    )
+
+    revocada = models.BooleanField(
+        default=False,
+    )
+
+    class Meta:
+
+        verbose_name = "Sesion JWT"
+        verbose_name_plural = "Sesiones JWT"
+
+        default_permissions = ()
+
+    def __str__(self):
+
+        return "Sesion JWT"
+
+
+# FIN PETCARE_SESION_JWT_V1211
