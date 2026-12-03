@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
 
 <style>
@@ -1258,7 +1259,18 @@
 
 </style>
 
-<div class="petcare-citas">
+{# PETCARE_CITAS_TEMPLATE_V1281 #}
+<div class="petcare-citas"
+     {% if request.user.is_superuser and request.user.is_active %}
+     data-petcare-citas-rest="true"
+     data-vista="{{ filtro }}"
+     data-puede-editar="{{ perms.citas.change_cita|yesno:'true,false' }}"
+     data-ruta-lista="{% url 'citas:lista' %}"
+     data-ruta-editar="{% url 'citas:editar' 0 %}"
+     data-ruta-estado="{% url 'citas:cambiar_estado' 0 %}"
+     data-ruta-archivar="{% url 'citas:archivar' 0 %}"
+     data-ruta-restaurar="{% url 'citas:restaurar' 0 %}"
+     {% endif %}>
     {# PETCARE 165R.355.16 - BAUHAUS ESPECIAL #}
 {% include "components/encabezado_bauhaus.html" with titulo="Gestión de Citas" subtitulo="Administración de reservas y atención veterinaria." %}
 <div class="pc-cabecera pc-cabecera-acciones">
@@ -1273,35 +1285,45 @@
         <!-- PETCARE FILTROS Y ARCHIVO CITAS V1 -->
         <div class="pc-pestanas">
             <a href="{% url 'citas:lista' %}?filtro=activas"
-               class="pc-pestana pc-tab-activas {% if filtro == 'activas' %}seleccionada{% endif %}">
+               data-rest-vista="activas" class="pc-pestana pc-tab-activas {% if filtro == 'activas' %}seleccionada{% endif %}">
                 Activas
             </a>
             <a href="{% url 'citas:lista' %}?filtro=completadas"
-               class="pc-pestana pc-tab-completadas {% if filtro == 'completadas' %}seleccionada{% endif %}">
+               data-rest-vista="completadas" class="pc-pestana pc-tab-completadas {% if filtro == 'completadas' %}seleccionada{% endif %}">
                 Completadas
             </a>
             <a href="{% url 'citas:lista' %}?filtro=canceladas"
-               class="pc-pestana pc-tab-canceladas {% if filtro == 'canceladas' %}seleccionada{% endif %}">
+               data-rest-vista="canceladas" class="pc-pestana pc-tab-canceladas {% if filtro == 'canceladas' %}seleccionada{% endif %}">
                 Canceladas
             </a>
             <a href="{% url 'citas:lista' %}?filtro=archivadas"
-               class="pc-pestana pc-tab-archivadas {% if filtro == 'archivadas' %}seleccionada{% endif %}">
+               data-rest-vista="archivadas" class="pc-pestana pc-tab-archivadas {% if filtro == 'archivadas' %}seleccionada{% endif %}">
                 Archivadas
             </a>
         </div>
 
-        <form method="get" class="pc-buscador">
+        <form method="get" class="pc-buscador" data-rest-buscador>
             <input type="hidden" name="filtro" value="{{ filtro }}">
-            <input type="search" name="q"
+            <input type="search" name="q" data-rest-busqueda
                    value="{{ busqueda }}"
                    placeholder="Buscar mascota, tutor o veterinario">
             <button class="pc-boton pc-azul"
                     type="submit">Buscar</button>
             <a href="{% url 'citas:lista' %}"
-               class="pc-boton pc-gris">Limpiar</a>
+               class="pc-boton pc-gris" data-rest-limpiar>Limpiar</a>
         </form>
 
-        <p><strong>Total de citas:</strong> {{ total_citas }}</p>
+        <p><strong>Total de citas:</strong> <span data-rest-total>{{ total_citas }}</span></p>
+
+        {% if request.user.is_superuser and request.user.is_active %}
+        <div data-rest-mensaje
+             role="status"
+             aria-live="polite"
+             hidden></div>
+        <div data-rest-csrf hidden>
+            {% csrf_token %}
+        </div>
+        {% endif %}
 
         <div class="pc-tabla-contenedor">
             <table>
@@ -1314,9 +1336,9 @@
                         <th>Acciones</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody data-rest-registros>
                     {% for cita in citas %}
-                    <tr>
+                    <tr data-cita-id="{{ cita.pk }}">
                         <td class="pc-datos-principales">
                             <strong>{{ cita.mascota.nombre }}</strong>
                             <small>
@@ -1443,6 +1465,104 @@ onsubmit="return confirm('¿Confirma que desea marcar esta cita como completada?
                 </tbody>
             </table>
         </div>
+
+        {% if request.user.is_superuser and request.user.is_active %}
+        <nav data-rest-paginacion
+             aria-label="Paginacion de citas"
+             hidden>
+            <button type="button"
+                    class="pc-boton pc-gris"
+                    data-rest-anterior
+                    disabled>Anterior</button>
+
+            <span data-rest-pagina>1</span>
+
+            <button type="button"
+                    class="pc-boton pc-azul"
+                    data-rest-siguiente
+                    disabled>Siguiente</button>
+        </nav>
+        {% endif %}
+
     </div>
 </div>
+
+{# PETCARE_CITAS_ACTIVACION_V1297 #}
+
+{% if request.user.is_superuser and request.user.is_active %}
+
+<script src="{% static 'js/petcare-citas.js' %}?v=1.2.78" defer></script>
+
+<script src="{% static 'js/petcare-citas-lista.js' %}?v=1.2.96" defer></script>
+
+<script>
+(function () {
+
+    "use strict";
+
+    window.addEventListener("load", function () {
+
+        const contenedor = document.querySelector(
+            '[data-petcare-citas-rest="true"]'
+        );
+
+        if (!contenedor) {
+            return;
+        }
+
+        try {
+
+            if (
+                !window.PetCareAPI ||
+                !window.PetCareCitas ||
+                !window.PetCareCitasLista
+            ) {
+                throw new Error(
+                    "Dependencias REST no disponibles."
+                );
+            }
+
+            if (
+                window.PetCareCitasLista.version !== "1.2.96"
+            ) {
+                throw new Error(
+                    "Version del controlador inesperada."
+                );
+            }
+
+            window.PetCareCitasLista.conectar(contenedor);
+
+            console.info(
+                "PetCare Citas REST V1.2.97 conectado."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "PetCare Citas REST:",
+                error.message
+            );
+
+            const mensaje = contenedor.querySelector(
+                "[data-rest-mensaje]"
+            );
+
+            if (mensaje) {
+
+                mensaje.textContent =
+                    "No fue posible activar el listado REST.";
+
+                mensaje.hidden = false;
+            }
+        }
+
+    }, {once: true});
+
+})();
+</script>
+
+{% endif %}
+
+{# FIN PETCARE_CITAS_ACTIVACION_V1297 #}
+
 {% endblock %}

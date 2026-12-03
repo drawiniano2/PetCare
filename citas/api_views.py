@@ -465,3 +465,51 @@ class CitaViewSet(viewsets.ModelViewSet):
         return self._gestionar_estado(
             request, "restaurar"
         )
+
+
+
+    # PETCARE_CITAS_FILTROS_V1277
+
+    def filter_queryset(self, queryset):
+
+        from rest_framework.exceptions import ValidationError
+
+        queryset = super().filter_queryset(queryset)
+
+        if self.action != "list":
+            return queryset
+
+        vista = self.request.query_params.get("vista")
+
+        if vista is None:
+            return queryset
+
+        if vista == "activas":
+            return queryset.filter(
+                archivada=False,
+                estado__in=[
+                    "PROGRAMADA",
+                    "CONFIRMADA"
+                ]
+            )
+
+        if vista == "completadas":
+            return queryset.filter(
+                archivada=False,
+                estado="COMPLETADA"
+            )
+
+        if vista == "canceladas":
+            return queryset.filter(
+                archivada=False,
+                estado="CANCELADA"
+            )
+
+        if vista == "archivadas":
+            return queryset.filter(
+                archivada=True
+            )
+
+        raise ValidationError({
+            "vista": "Filtro de vista no valido."
+        })

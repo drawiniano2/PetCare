@@ -21,6 +21,52 @@ from .disponibilidad import (
 
 class CitaSerializer(serializers.ModelSerializer):
 
+    # PETCARE_CITAS_SERIALIZER_V1276
+
+    # PETCARE_CITAS_ESPECIALIDADES_V1282
+
+    veterinario_especialidad = serializers.CharField(
+        source="veterinario.especialidad",
+        read_only=True,
+        default=None
+    )
+
+    personal_servicio_especialidad = serializers.CharField(
+        source="personal_servicio.especialidad",
+        read_only=True,
+        default=None
+    )
+
+
+    mascota_nombre = serializers.CharField(
+        source="mascota.nombre",
+        read_only=True
+    )
+
+    tutor_nombre_completo = serializers.SerializerMethodField()
+
+    veterinario_nombre_completo = serializers.SerializerMethodField()
+
+    servicio_nombre = serializers.CharField(
+        source="servicio.nombre",
+        read_only=True,
+        default=None
+    )
+
+    servicio_categoria = serializers.CharField(
+        source="servicio.categoria",
+        read_only=True,
+        default=None
+    )
+
+    personal_servicio_nombre_completo = serializers.SerializerMethodField()
+
+    estado_display = serializers.CharField(
+        source="get_estado_display",
+        read_only=True
+    )
+
+
     duracion_minutos = serializers.IntegerField(
         min_value=1,
         max_value=480,
@@ -45,6 +91,15 @@ class CitaSerializer(serializers.ModelSerializer):
             "estado",
             "archivada",
             "fecha_registro",
+            "mascota_nombre",
+            "tutor_nombre_completo",
+            "veterinario_nombre_completo",
+            "servicio_nombre",
+            "servicio_categoria",
+            "personal_servicio_nombre_completo",
+            "estado_display",
+            "veterinario_especialidad",
+            "personal_servicio_especialidad",
         ]
 
         read_only_fields = [
@@ -52,6 +107,15 @@ class CitaSerializer(serializers.ModelSerializer):
             "estado",
             "archivada",
             "fecha_registro",
+            "mascota_nombre",
+            "tutor_nombre_completo",
+            "veterinario_nombre_completo",
+            "servicio_nombre",
+            "servicio_categoria",
+            "personal_servicio_nombre_completo",
+            "estado_display",
+            "veterinario_especialidad",
+            "personal_servicio_especialidad",
         ]
 
         extra_kwargs = {
@@ -78,6 +142,37 @@ class CitaSerializer(serializers.ModelSerializer):
             },
         }
 
+
+    @staticmethod
+    def _nombre_completo(persona):
+
+        if persona is None:
+            return None
+
+        return " ".join(
+            parte.strip()
+            for parte in (
+                persona.nombre or "",
+                persona.apellido or ""
+            )
+            if parte.strip()
+        )
+
+    def get_tutor_nombre_completo(self, obj):
+        return self._nombre_completo(
+            obj.mascota.tutor
+        )
+
+    def get_veterinario_nombre_completo(self, obj):
+        return self._nombre_completo(
+            obj.veterinario
+        )
+
+    def get_personal_servicio_nombre_completo(self, obj):
+        return self._nombre_completo(
+            obj.personal_servicio
+        )
+
     def validate(self, attrs):
 
         protegidos = {
@@ -85,6 +180,15 @@ class CitaSerializer(serializers.ModelSerializer):
             "estado",
             "archivada",
             "fecha_registro",
+            "mascota_nombre",
+            "tutor_nombre_completo",
+            "veterinario_nombre_completo",
+            "servicio_nombre",
+            "servicio_categoria",
+            "personal_servicio_nombre_completo",
+            "estado_display",
+            "veterinario_especialidad",
+            "personal_servicio_especialidad",
         }
 
         enviados = protegidos.intersection(

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block section_title %}{% if modo_edicion %}Editar cita{% else %}Nueva cita{% endif %}{% endblock %}
 {% block content %}
 
@@ -611,8 +612,23 @@
 
     <div class="pc-navegacion"><a class="pc-boton pc-volver-bauhaus" href="{% url 'citas:lista' %}"><span aria-hidden="true">←</span> Volver a citas</a></div>
 <div class="pc-tarjeta">
-        <form method="post" novalidate>
+        {# PETCARE_CITAS_FORMULARIO_HTML_V1288 #}
+        <form method="post" novalidate
+              {% if request.user.is_superuser and request.user.is_active %}
+              data-petcare-citas-formulario="true"
+              data-modo="{% if modo_edicion %}editar{% else %}crear{% endif %}"
+              data-cita-id="{% if modo_edicion %}{{ cita.pk }}{% endif %}"
+              data-ruta-lista="{% url 'citas:lista' %}"
+              {% endif %}>
             {% csrf_token %}
+
+            {% if request.user.is_superuser and request.user.is_active %}
+            <div class="pc-error"
+                 data-rest-formulario-mensaje
+                 role="alert"
+                 aria-live="polite"
+                 hidden></div>
+            {% endif %}
 
             {% if formulario.non_field_errors %}
             <div class="pc-error" role="alert">
@@ -682,7 +698,7 @@
 </div>
 
 <div class="pc-acciones">
-                <button type="submit"
+                <button type="submit" data-rest-guardar
                         class="pc-boton pc-guardar-bauhaus">
                     {% if modo_edicion %}Guardar cambios{% else %}Guardar cita{% endif %}
                 </button>
@@ -923,5 +939,116 @@ document.addEventListener("DOMContentLoaded", function () {
     actualizarHoras();
 });
 </script>
+
+
+{# PETCARE_CITAS_FORM_ACTIVACION_V1290 #}
+
+{% if request.user.is_superuser and request.user.is_active %}
+
+<script src="{% static 'js/petcare-citas.js' %}?v=1.2.78" defer></script>
+
+<script src="{% static 'js/petcare-citas-formulario.js' %}?v=1.2.89" defer></script>
+
+<script>
+(function () {
+
+    "use strict";
+
+    const formulario = document.querySelector(
+        '[data-petcare-citas-formulario="true"]'
+    );
+
+    if (!formulario) {
+        return;
+    }
+
+    const boton = formulario.querySelector(
+        "[data-rest-guardar]"
+    );
+
+    const mensaje = formulario.querySelector(
+        "[data-rest-formulario-mensaje]"
+    );
+
+    let conectado = false;
+
+    formulario.addEventListener("submit", function (evento) {
+
+        if (!conectado) {
+            evento.preventDefault();
+        }
+
+    }, true);
+
+    if (boton) {
+        boton.disabled = true;
+    }
+
+    window.addEventListener("load", function () {
+
+        try {
+
+            if (
+                !window.PetCareAPI ||
+                !window.PetCareCitas ||
+                !window.PetCareCitasFormulario
+            ) {
+                throw new Error(
+                    "Dependencias REST no disponibles."
+                );
+            }
+
+            if (
+                window.PetCareCitasFormulario.version !== "1.2.89"
+            ) {
+                throw new Error(
+                    "Version del controlador inesperada."
+                );
+            }
+
+            const controlador =
+                window.PetCareCitasFormulario.conectar(formulario);
+
+            if (!controlador) {
+                throw new Error(
+                    "No se pudo conectar el formulario."
+                );
+            }
+
+            conectado = true;
+
+            console.info(
+                "PetCare Formulario Citas REST V1.2.90 conectado."
+            );
+
+        } catch (error) {
+
+            console.error(
+                "PetCare Formulario REST:",
+                error.message
+            );
+
+            if (boton) {
+                boton.disabled = true;
+            }
+
+            if (mensaje) {
+
+                mensaje.textContent =
+                    "No fue posible activar el formulario REST. " +
+                    "Recargue la pagina.";
+
+                mensaje.hidden = false;
+            }
+        }
+
+    }, {once: true});
+
+})();
+</script>
+
+{% endif %}
+
+{# FIN PETCARE_CITAS_FORM_ACTIVACION_V1290 #}
 
 {% endblock %}
