@@ -1,0 +1,5070 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #142d4e;
+    --primary-light: #203d61;
+    --accent: #16b8aa;
+    --accent-light: #e4f8f5;
+    --background: #f3f6fb;
+    --surface: #ffffff;
+    --text: #24364b;
+    --muted: #718096;
+    --border: #e4eaf2;
+    --shadow: 0 8px 24px rgba(20, 45, 78, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 4px 12px 35px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: var(--accent);
+    color: white;
+    font-size: 26px;
+}
+
+.brand strong {
+    display: block;
+    font-size: 25px;
+    letter-spacing: 0.3px;
+}
+
+.brand small {
+    display: block;
+    color: #b6c8db;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.menu-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #92a9c2;
+    margin: 12px 15px 18px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: block;
+    padding: 14px 16px;
+    border-radius: 11px;
+    color: #d6e3f1;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    background: var(--primary-light);
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 28px 12px 0;
+    font-size: 11px;
+    color: #92a9c2;
+}
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 76px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 36px;
+}
+
+.topbar-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.topbar-user {
+    background: var(--accent-light);
+    color: #087d73;
+    border-radius: 30px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.content {
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 34px 36px;
+}
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.page-heading h1 {
+    font-size: 29px;
+    color: var(--primary);
+    margin: 0 0 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.stat-card,
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.stat-value {
+    font-size: 34px;
+    font-weight: 750;
+    color: var(--primary);
+}
+
+.panel-title {
+    margin: 0 0 18px;
+    font-size: 19px;
+    color: var(--primary);
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.data-table th,
+.data-table td {
+    padding: 15px 13px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.data-table th {
+    color: var(--muted);
+    font-weight: 700;
+    background: #f8fafc;
+}
+
+.notice {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .brand {
+        padding-bottom: 15px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav-link {
+        padding: 10px 12px;
+    }
+
+    .sidebar-footer,
+    .menu-title {
+        display: none;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 20px;
+    }
+
+    .content {
+        padding: 22px 18px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PETCARE - MEJORAS VISUALES 11.14 */
+
+.brand-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 2.2;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 48px;
+}
+
+.nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    color: #a9c6df;
+}
+
+.nav-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.nav-link:hover .nav-icon {
+    color: #ffffff;
+}
+
+.sidebar-nav .nav-link.active {
+    background: #24486a;
+    color: #ffffff;
+    border-left: 3px solid #16b8aa;
+}
+
+.sidebar-nav .nav-link.active .nav-icon {
+    color: #36e0cf;
+}
+
+.stat-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(20, 45, 78, 0.11);
+}
+
+.stat-value {
+    font-size: 38px;
+    font-weight: 700;
+}
+
+.data-table tbody tr:hover {
+    background: #f5fafb;
+}
+
+@media (max-width: 760px) {
+    .nav-link {
+        min-height: 42px;
+        font-size: 13px;
+    }
+}
+
+/* PETCARE - BAUHAUS EDITORIAL V1 */
+
+:root {
+    --primary: #222326;
+    --primary-light: #35383b;
+    --accent: #c65a45;
+    --accent-light: #f5e8df;
+    --background: #f5f1e9;
+    --surface: #fffdf9;
+    --text: #222326;
+    --muted: #77736c;
+    --border: #e3ddd3;
+    --shadow: 0 5px 18px rgba(35, 32, 28, .035);
+}
+
+body {
+    font-family: "Century Gothic", "Segoe UI", Arial, sans-serif;
+    letter-spacing: -.15px;
+}
+
+.sidebar {
+    background: #eee8de;
+    color: #222326;
+    border-right: 1px solid #d9d2c6;
+}
+
+.brand {
+    border-bottom: 1px solid #d9d2c6;
+    margin-bottom: 26px;
+    padding-bottom: 26px;
+}
+
+.brand-icon {
+    background: #244f78;
+    color: white;
+    border-radius: 3px;
+}
+
+.brand strong {
+    color: #222326;
+    font-size: 26px;
+    letter-spacing: -1.2px;
+}
+
+.brand small {
+    color: #77736c;
+}
+
+.menu-title,
+.sidebar-footer {
+    color: #79746d;
+}
+
+.nav-link {
+    color: #353535;
+    border-radius: 3px;
+}
+
+.nav-icon {
+    color: #353535;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    background: #e1d9cc;
+    color: #222326;
+}
+
+.nav-link:hover .nav-icon {
+    color: #222326;
+}
+
+.sidebar-nav .nav-link.active {
+    background: #d7ac54;
+    color: #171717;
+    border-left: 3px solid #222326;
+}
+
+.sidebar-nav .nav-link.active .nav-icon {
+    color: #171717;
+}
+
+.topbar {
+    background: #fffdf9;
+    border-bottom: 1px solid #e3ddd3;
+}
+
+.topbar-title {
+    color: #222326;
+    font-size: 18px;
+}
+
+.topbar-user {
+    background: #eee8de;
+    color: #222326;
+    border-radius: 3px;
+}
+
+.content {
+    padding-top: 38px;
+}
+
+.page-heading {
+    position: relative;
+    padding-left: 22px;
+}
+
+.page-heading::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 5px;
+    height: 51px;
+    background: #c65a45;
+}
+
+.page-heading h1 {
+    color: #222326;
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.page-heading p {
+    color: #77736c;
+}
+
+.stat-card,
+.panel {
+    border-radius: 5px;
+    box-shadow: var(--shadow);
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid #244f78;
+}
+
+.stat-card:nth-child(2) {
+    border-top-color: #d7ac54;
+}
+
+.stat-card:nth-child(3) {
+    border-top-color: #c65a45;
+}
+
+.stat-card:nth-child(4) {
+    border-top-color: #222326;
+}
+
+.stat-label {
+    color: #77736c;
+    font-size: 13px;
+}
+
+.stat-value {
+    color: #222326;
+    font-size: 42px;
+    letter-spacing: -1.5px;
+}
+
+.stat-card:hover {
+    box-shadow: 0 9px 22px rgba(35,32,28,.07);
+}
+
+.panel-title {
+    color: #222326;
+    font-size: 20px;
+    letter-spacing: -.5px;
+}
+
+.data-table th {
+    background: #f1ece3;
+    color: #343434;
+}
+
+.data-table tbody tr:hover {
+    background: #faf5ec;
+}
+
+.notice {
+    border-left-color: #c65a45;
+    background: #f5e8df;
+}
+
+@media (max-width: 760px) {
+    .content {
+        padding-top: 24px;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
+}
+
+/* FIN BAUHAUS EDITORIAL V1 */
+
+
+/* ==========================================
+   PETCARE - BAUHAUS LEGIBILIDAD V2
+   ========================================== */
+
+body {
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+/* MENU LATERAL */
+
+.sidebar {
+    width: 280px;
+    min-width: 280px;
+    padding: 28px 18px;
+}
+
+.brand strong {
+    font-size: 28px;
+}
+
+.brand small {
+    font-size: 13px;
+}
+
+.menu-title {
+    font-size: 13px;
+}
+
+.nav-link {
+    font-size: 17px;
+    min-height: 54px;
+    padding: 14px 16px;
+    gap: 14px;
+}
+
+.nav-icon {
+    width: 27px;
+    height: 27px;
+}
+
+.nav-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.sidebar-footer {
+    font-size: 13px;
+}
+
+/* BARRA SUPERIOR */
+
+.topbar {
+    height: 82px;
+}
+
+.topbar-title {
+    font-size: 21px;
+}
+
+.topbar-user {
+    font-size: 16px;
+    padding: 10px 20px;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.page-heading h1 {
+    font-size: 36px;
+}
+
+.page-heading p {
+    font-size: 17px;
+}
+
+.panel-title {
+    font-size: 23px;
+}
+
+/* TARJETAS ESTADISTICAS */
+
+.stat-card {
+    padding: 26px;
+    border-radius: 15px;
+}
+
+.panel {
+    border-radius: 15px;
+}
+
+.stat-label {
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.stat-value {
+    font-size: 44px;
+    font-weight: 700;
+}
+
+/* TABLAS */
+
+.data-table th,
+.data-table td {
+    font-size: 16px;
+    padding: 17px 14px;
+    line-height: 1.5;
+}
+
+.data-table th {
+    font-weight: 700;
+}
+
+/* NOTIFICACIONES */
+
+.notice {
+    font-size: 16px;
+}
+
+/* ADAPTACION PARA PANTALLAS */
+
+@media (max-width: 1100px) {
+    .sidebar {
+        width: 250px;
+        min-width: 250px;
+    }
+
+    .nav-link {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 760px) {
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .nav-link {
+        font-size: 16px;
+        min-height: 46px;
+    }
+
+    .page-heading h1 {
+        font-size: 29px;
+    }
+
+    .data-table th,
+    .data-table td {
+        font-size: 15px;
+    }
+
+    .stat-value {
+        font-size: 40px;
+    }
+}
+
+/* FIN PETCARE BAUHAUS LEGIBILIDAD V2 */
+
+
+/* PETCARE - TIPOGRAFIA BAUHAUS V3 */
+
+
+
+body {
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0;
+}
+
+.brand strong,
+.page-heading h1,
+.panel-title,
+.topbar-title {
+    font-family: 'Josefin Sans', 'Outfit', sans-serif;
+    font-weight: 700;
+}
+
+.brand strong {
+    font-size: 29px;
+}
+
+.page-heading h1 {
+    font-size: 37px;
+    line-height: 1.2;
+}
+
+.panel-title {
+    font-size: 24px;
+}
+
+.nav-link {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.stat-label {
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-size: 44px;
+    font-weight: 700;
+}
+
+.data-table th,
+.data-table td {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+}
+
+.data-table th {
+    font-weight: 600;
+}
+
+.data-table td {
+    font-weight: 400;
+}
+
+.menu-title {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* FIN TIPOGRAFIA BAUHAUS V3 */
+
+
+
+/* PETCARE - LOGOTIPO BAUHAUS V4 */
+
+.brand {
+    display: block;
+    padding: 8px 0 25px;
+    margin-bottom: 24px;
+}
+
+.brand-logo-link {
+    display: block;
+    width: 100%;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+@media (max-width: 760px) {
+    .brand-logo {
+        max-width: 260px;
+    }
+}
+
+/* FIN LOGOTIPO BAUHAUS V4 */
+
+
+/* PETCARE - TARJETAS BAUHAUS V5 */
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 155px;
+    border: 1px solid #e3ddd3;
+    border-top: 1px solid #e3ddd3;
+    border-radius: 15px;
+    padding: 26px 24px;
+    isolation: isolate;
+}
+
+.stat-card:nth-child(2),
+.stat-card:nth-child(3),
+.stat-card:nth-child(4) {
+    border-top-color: #e3ddd3;
+}
+
+/* Circulos geometricos */
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    width: 86px;
+    height: 86px;
+    border: 15px solid #244f78;
+    border-radius: 50%;
+    top: -53px;
+    right: -39px;
+    opacity: 0.95;
+    pointer-events: none;
+}
+
+.stat-card:nth-child(2)::before {
+    border-color: #d7ac54;
+}
+
+.stat-card:nth-child(3)::before {
+    border-color: #c65a45;
+}
+
+.stat-card:nth-child(4)::before {
+    border-color: #222326;
+}
+
+.stat-label,
+.stat-value {
+    position: relative;
+    z-index: 1;
+}
+
+.stat-label {
+    color: #55514b;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.stat-value {
+    color: #222326;
+    font-size: 44px;
+    font-weight: 700;
+}
+
+/* FIN TARJETAS BAUHAUS V5 */
+
+
+/* PETCARE - ESTADOS DE CITAS BAUHAUS V6 */
+
+.estado-cita {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 13px;
+    border-radius: 6px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.estado-programada {
+    background: #e4f1e8;
+    color: #25643d;
+}
+
+.estado-completada {
+    background: #e3edf8;
+    color: #285b8e;
+}
+
+.estado-cancelada {
+    background: #f8e5e1;
+    color: #a33e30;
+}
+
+.estado-otro {
+    background: #eee8de;
+    color: #514b44;
+}
+
+/* FIN ESTADOS DE CITAS BAUHAUS V6 */
+
+
+/* PETCARE - GESTION TUTORES BAUHAUS V7 */
+
+.tutores-busqueda {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.tutores-busqueda input {
+    flex: 1;
+    min-width: 220px;
+    padding: 13px 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    border: 1px solid #d9d2c6;
+    border-radius: 8px;
+    background: #fffdf9;
+    color: #222326;
+}
+
+.tutores-busqueda button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #244f78;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.tutores-busqueda a {
+    padding: 12px;
+    color: #244f78;
+    font-weight: 600;
+}
+
+/* FIN TUTORES BAUHAUS V7 */
+
+
+
+/* PETCARE - FORMULARIOS TUTORES BAUHAUS V9 */
+
+.tutor-form-panel {
+    max-width: 1000px;
+}
+
+.tutor-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.tutor-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tutor-form-field label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #222326;
+}
+
+.tutor-form-field input:not([type="checkbox"]),
+.tutor-form-field select,
+.tutor-form-field textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d9d2c6;
+    border-radius: 7px;
+    background: #fffdf9;
+    color: #222326;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+}
+
+.tutor-form-field input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #244f78;
+}
+
+.tutor-form-field input:focus,
+.tutor-form-field select:focus {
+    outline: 2px solid #d7ac54;
+    outline-offset: 2px;
+}
+
+.tutor-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.tutor-btn-primary,
+.tutor-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: 7px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tutor-btn-primary {
+    border: none;
+    background: #244f78;
+    color: white;
+    cursor: pointer;
+}
+
+.tutor-btn-secondary {
+    background: #e8dfd2;
+    color: #222326;
+}
+
+.tutor-field-error,
+.tutor-form-errors {
+    color: #a6382d;
+    font-size: 14px;
+}
+
+@media (max-width: 760px) {
+    .tutor-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FIN FORMULARIOS TUTORES BAUHAUS V9 */
+
+
+/* PETCARE - ACCIONES TUTORES BAUHAUS V10 */
+
+.tutores-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.tutores-cabecera .panel-title {
+    margin-bottom: 0;
+}
+
+.tutor-accion-editar {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 6px;
+    background: #f0e3c8;
+    color: #244f78;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tutor-accion-editar:hover {
+    background: #d7ac54;
+    color: #222326;
+}
+
+/* FIN ACCIONES TUTORES BAUHAUS V10 */
+
+
+/* PETCARE - FICHA TUTOR BAUHAUS V11 */
+
+.tutor-detalle-panel {
+    max-width: 1000px;
+}
+
+.tutor-detalle-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #e5ded3;
+}
+
+.tutor-detalle-encabezado h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.tutor-detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    padding-top: 28px;
+}
+
+.tutor-detalle-grid strong {
+    color: #244f78;
+    font-size: 15px;
+}
+
+.tutor-detalle-grid p {
+    margin-top: 8px;
+    font-size: 17px;
+}
+
+.tutor-accion-ver {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 6px;
+    background: #e1eaf0;
+    color: #244f78;
+    font-weight: 600;
+    text-decoration: none;
+    margin-right: 6px;
+}
+
+.tutor-accion-ver:hover {
+    background: #c9dbe8;
+}
+
+@media (max-width: 760px) {
+    .tutor-detalle-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* FIN FICHA TUTOR BAUHAUS V11 */
+
+
+/* PETCARE - FICHA VISUAL BAUHAUS V12 */
+
+.tutor-v12 {
+    max-width: 1100px;
+    padding: 30px;
+}
+
+.tutor-v12-encabezado {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e5ded3;
+}
+
+.tutor-v12-ilustracion img {
+    display: block;
+    width: 225px;
+    height: 219px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.tutor-v12-identidad {
+    min-width: 0;
+    padding-left: 25px;
+    border-left: 2px solid #d7ac54;
+}
+
+.tutor-v12-identidad h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 32px;
+    color: #222326;
+    margin-bottom: 18px;
+}
+
+.tutor-v12-rut {
+    display: inline-block;
+    background: #f4e8d3;
+    padding: 12px 18px;
+    border-radius: 12px;
+    color: #222326;
+    font-weight: 600;
+}
+
+.tutor-v12-estado {
+    align-self: start;
+    padding-top: 20px;
+}
+
+.tutor-v12-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    padding: 32px 0 10px;
+}
+
+.tutor-v12-dato {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+}
+
+.tutor-v12-icono {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 28px;
+}
+
+.icono-telefono {
+    background: #e2eff7;
+    color: #244f78;
+}
+
+.icono-correo {
+    background: #ebe8f8;
+    color: #4b56a0;
+}
+
+.icono-direccion {
+    background: #fff0dd;
+    color: #c65a45;
+}
+
+.icono-fecha {
+    background: #e2f2ec;
+    color: #277f76;
+}
+
+.tutor-v12-dato strong {
+    display: block;
+    color: #244f78;
+    font-size: 16px;
+}
+
+.tutor-v12-dato p {
+    margin-top: 6px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+    .tutor-v12-encabezado {
+        grid-template-columns: 180px minmax(0, 1fr);
+    }
+
+    .tutor-v12-ilustracion img {
+        width: 180px;
+        height: auto;
+    }
+
+    .tutor-v12-estado {
+        grid-column: 2;
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 650px) {
+    .tutor-v12-encabezado,
+    .tutor-v12-datos {
+        grid-template-columns: 1fr;
+    }
+
+    .tutor-v12-identidad {
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .tutor-v12-estado {
+        grid-column: auto;
+    }
+}
+
+/* FIN FICHA VISUAL BAUHAUS V12 */
+
+
+/* PETCARE - MASCOTAS ASOCIADAS BAUHAUS V13 */
+
+.tutor-mascotas-v13 {
+    max-width: 1100px;
+    margin-top: 26px;
+    padding: 30px;
+}
+
+.tutor-mascotas-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.tutor-mascotas-encabezado h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 27px;
+    color: #222326;
+}
+
+.tutor-mascotas-encabezado p {
+    margin-top: 8px;
+    color: #666;
+}
+
+.tutor-mascotas-contador {
+    background: #f4e8d3;
+    color: #244f78;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.tutor-mascotas-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tutor-mascota-card {
+    display: flex;
+    gap: 18px;
+    padding: 22px;
+    background: #f8f5ee;
+    border: 1px solid #e5ded3;
+    border-left: 4px solid #d7ac54;
+    border-radius: 12px;
+}
+
+.tutor-mascota-icono {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 68px;
+    height: 68px;
+    background: #f1e3c5;
+    border-radius: 50%;
+    font-size: 34px;
+}
+
+.tutor-mascota-info h3 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #222326;
+}
+
+.tutor-mascota-info p {
+    margin: 7px 0;
+    font-size: 15px;
+}
+
+.tutor-mascotas-vacio {
+    color: #666;
+    padding: 18px 0;
+}
+
+@media (max-width: 760px) {
+    .tutor-mascotas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tutor-mascota-card {
+        flex-wrap: wrap;
+    }
+}
+
+/* FIN MASCOTAS ASOCIADAS BAUHAUS V13 */
+
+
+/* PETCARE - GESTION MASCOTAS BAUHAUS V14 */
+
+.mascotas-v14 {
+    max-width: 1200px;
+    padding: 24px;
+}
+
+.mascotas-v14-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.mascotas-v14-encabezado .panel-title {
+    margin-bottom: 0;
+}
+
+.mascotas-v14-buscador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.mascotas-v14-buscador input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #d9d2c6;
+    border-radius: 7px;
+    background: #fffdf9;
+    color: #222326;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+}
+
+.mascotas-v14-buscador input:focus {
+    outline: 2px solid #d7ac54;
+    outline-offset: 2px;
+}
+
+.mascotas-v14 .data-table a {
+    color: #244f78;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mascotas-v14 .data-table a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+    .mascotas-v14-buscador {
+        flex-wrap: wrap;
+    }
+
+    .mascotas-v14-buscador input {
+        flex-basis: 100%;
+    }
+}
+
+/* FIN GESTION MASCOTAS BAUHAUS V14 */
+
+
+/* PETCARE BAUHAUS V15 - FICHA DE MASCOTAS */
+
+.ficha-mascota-v15 {
+    max-width: 1050px;
+    padding: 32px;
+}
+
+.mascota-v15-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.mascota-v15-avatar {
+    width: 170px;
+    height: 170px;
+    border-radius: 18px;
+    background: #f4e5c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 92px;
+    flex-shrink: 0;
+}
+
+.mascota-v15-identidad h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 36px;
+    color: #222326;
+    margin-bottom: 12px;
+}
+
+.mascota-v15-identidad p {
+    color: #555;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.mascota-v15-separador {
+    height: 1px;
+    background: #e4dcd0;
+    margin: 30px 0;
+}
+
+.mascota-v15-subtitulo {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 24px;
+    margin-bottom: 22px;
+    color: #244f78;
+}
+
+.mascota-v15-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mascota-v15-dato {
+    padding: 20px;
+    background: #f8f4ec;
+    border-left: 4px solid #d7ac54;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mascota-v15-dato span {
+    color: #666;
+    font-size: 14px;
+}
+
+.mascota-v15-dato strong {
+    color: #222326;
+    font-size: 17px;
+}
+
+.mascota-v15-tutor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 22px;
+    background: #f8f4ec;
+    border-radius: 10px;
+}
+
+.mascota-v15-tutor p {
+    margin-top: 8px;
+}
+
+.mascota-v15-observaciones {
+    line-height: 1.7;
+    color: #444;
+}
+
+.mascota-v15-acciones {
+    margin-top: 30px;
+}
+
+.mascota-v15-boton {
+    display: inline-block;
+    background: #244f78;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.mascota-v15-boton:hover {
+    background: #193b5b;
+    color: white;
+}
+
+@media (max-width: 760px) {
+    .mascota-v15-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-mascota-v15 {
+        padding: 20px;
+    }
+}
+
+/* FIN PETCARE BAUHAUS V15 */
+
+
+/* PETCARE V15 - IMAGEN LABRADOR BAUHAUS */
+
+.mascota-v15-imagen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+
+/* PETCARE BAUHAUS V16 - FORMULARIOS */
+
+.mascota-v16-panel {
+    max-width: 1050px;
+    padding: 32px;
+}
+
+.mascota-v16-encabezado {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e4dcd0;
+}
+
+.mascota-v16-encabezado h2 {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 25px;
+    color: #244f78;
+    margin-bottom: 10px;
+}
+
+.mascota-v16-encabezado p {
+    color: #666;
+}
+
+.mascota-v16-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.mascota-v16-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mascota-v16-campo label {
+    font-weight: 600;
+    color: #222326;
+    font-size: 15px;
+}
+
+.mascota-v16-obligatorio {
+    color: #bd5548;
+}
+
+.mascota-v16-input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 1px solid #d9d2c6;
+    border-radius: 7px;
+    background: #fffdf9;
+    color: #222326;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.mascota-v16-input:focus {
+    outline: 2px solid #d7ac54;
+    outline-offset: 2px;
+}
+
+.mascota-v16-ancho {
+    grid-column: 1 / -1;
+}
+
+.mascota-v16-ancho textarea {
+    resize: vertical;
+}
+
+.mascota-v16-estado {
+    margin-top: 28px;
+    padding: 18px;
+    background: #f8f4ec;
+    border-radius: 8px;
+}
+
+.mascota-v16-estado label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mascota-v16-check {
+    width: 19px;
+    height: 19px;
+    accent-color: #244f78;
+}
+
+.mascota-v16-acciones {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.mascota-v16-cancelar {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #eae3d8;
+    color: #222326;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.mascota-v16-cancelar:hover {
+    background: #ded5c7;
+}
+
+.mascota-v16-error {
+    color: #b73c35;
+    font-size: 13px;
+}
+
+.mascota-v16-errores {
+    padding: 15px;
+    margin-bottom: 22px;
+    background: #fff0ed;
+    color: #a3332e;
+    border-left: 4px solid #bd5548;
+    border-radius: 6px;
+}
+
+@media (max-width: 760px) {
+    .mascota-v16-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mascota-v16-panel {
+        padding: 20px;
+    }
+}
+
+/* FIN PETCARE BAUHAUS V16 - FORMULARIOS */
+
+
+/* PETCARE V16 - BOTONES DE NAVEGACION */
+
+.mascota-v16-listado-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.mascota-v16-boton-nuevo,
+.mascota-v16-boton-editar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s ease;
+}
+
+.mascota-v16-boton-nuevo {
+    background: #d9ad53;
+    color: #20252a;
+}
+
+.mascota-v16-boton-nuevo:hover {
+    background: #c99a3d;
+    color: #20252a;
+}
+
+.mascota-v16-boton-editar {
+    background: #244f78;
+    color: #ffffff;
+}
+
+.mascota-v16-boton-editar:hover {
+    background: #173b5d;
+    color: #ffffff;
+}
+
+.mascota-v16-ficha-acciones {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+    .mascota-v16-listado-encabezado {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
+
+/* FIN PETCARE V16 - BOTONES DE NAVEGACION */
+
+
+/* =====================================================
+   PETCARE V17 - LISTADO DE VETERINARIOS
+   ===================================================== */
+
+.veterinarios-v17 {
+    padding: 28px;
+}
+
+.veterinarios-v17-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.veterinarios-v17-encabezado h2 {
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 25px;
+    color: #183153;
+    margin: 0 0 8px;
+}
+
+.veterinarios-v17-encabezado p {
+    color: #687587;
+    margin: 0;
+}
+
+.veterinarios-v17-buscador {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.veterinarios-v17-buscador input {
+    flex: 1;
+    min-width: 220px;
+    padding: 13px 16px;
+    border: 1px solid #dce2e8;
+    border-radius: 12px;
+    background: #fff;
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+}
+
+.veterinarios-v17-buscador button {
+    background: #183153;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.veterinarios-v17-buscador a {
+    color: #183153;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.veterinarios-v17-tabla {
+    overflow-x: auto;
+}
+
+.veterinarios-v17-telefono {
+    color: #687587;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.veterinarios-v17-estado {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.veterinarios-v17-estado.activo {
+    background: #dff5ed;
+    color: #187c59;
+}
+
+.veterinarios-v17-estado.inactivo {
+    background: #fce8e5;
+    color: #ad4338;
+}
+
+.veterinarios-v17-vacio {
+    text-align: center;
+    padding: 35px 15px !important;
+    color: #687587;
+}
+
+@media (max-width: 768px) {
+    .veterinarios-v17 {
+        padding: 18px;
+    }
+
+    .veterinarios-v17-buscador {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .veterinarios-v17-buscador input,
+    .veterinarios-v17-buscador button {
+        width: 100%;
+    }
+}
+
+
+/* =====================================================
+   PETCARE V17.1 - FORMULARIO VETERINARIOS
+   ===================================================== */
+
+.veterinarios-v17-formulario {
+    padding: 32px;
+    max-width: 1050px;
+}
+
+.veterinarios-v17-formulario-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #e8e2d8;
+}
+
+.veterinarios-v17-formulario-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    background: #d9ac50;
+    color: #183153;
+    border-radius: 14px;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.veterinarios-v17-formulario-header h2 {
+    font-family: "Josefin Sans", sans-serif;
+    color: #183153;
+    margin: 0 0 7px;
+}
+
+.veterinarios-v17-formulario-header p {
+    color: #687587;
+    margin: 0;
+}
+
+.veterinarios-v17-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.veterinarios-v17-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.veterinarios-v17-campo label {
+    font-weight: 600;
+    color: #183153;
+}
+
+.veterinarios-v17-campo input:not([type="checkbox"]) {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #dce2e8;
+    border-radius: 11px;
+    background: white;
+    font-family: "Outfit", sans-serif;
+    font-size: 15px;
+}
+
+.veterinarios-v17-campo input:focus {
+    outline: 2px solid #d9ac50;
+    outline-offset: 1px;
+}
+
+.veterinarios-v17-campo small {
+    color: #687587;
+}
+
+.veterinarios-v17-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.veterinarios-v17-check input {
+    width: 19px;
+    height: 19px;
+    accent-color: #183153;
+}
+
+.veterinarios-v17-campo.campo-check {
+    justify-content: center;
+}
+
+.veterinarios-v17-error {
+    color: #b43c32;
+    font-size: 13px;
+}
+
+.veterinarios-v17-alerta {
+    background: #fce8e5;
+    color: #a13c32;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.veterinarios-v17-form-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-top: 28px;
+    margin-top: 30px;
+    border-top: 1px solid #e8e2d8;
+}
+
+.veterinarios-v17-cancelar,
+.veterinarios-v17-guardar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    border-radius: 11px;
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.veterinarios-v17-cancelar {
+    color: #183153;
+    background: #f0ede7;
+    border: 1px solid #e0dbd2;
+}
+
+.veterinarios-v17-guardar {
+    color: #183153;
+    background: #d9ac50;
+    border: 1px solid #d9ac50;
+}
+
+.veterinarios-v17-guardar:hover {
+    background: #e6bd6b;
+}
+
+@media (max-width: 768px) {
+    .veterinarios-v17-formulario {
+        padding: 20px;
+    }
+
+    .veterinarios-v17-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .veterinarios-v17-form-acciones {
+        justify-content: stretch;
+    }
+
+    .veterinarios-v17-cancelar,
+    .veterinarios-v17-guardar {
+        flex: 1;
+    }
+}
+
+
+/* PETCARE V17.1 - BOTON NUEVO VETERINARIO */
+
+.veterinarios-v17-boton-nuevo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    background: #d9ac50;
+    color: #183153;
+    border-radius: 11px;
+    font-family: "Outfit", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.veterinarios-v17-boton-nuevo:hover {
+    background: #e6bd6b;
+}
+
+@media (max-width: 768px) {
+    .veterinarios-v17-encabezado {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .veterinarios-v17-boton-nuevo {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+
+/* PETCARE V17.2 - FICHA VETERINARIO */
+
+.veterinarios-v172-ficha {
+    padding: 32px;
+    max-width: 1050px;
+}
+
+.veterinarios-v172-perfil {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 30px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #e8e2d8;
+}
+
+.veterinarios-v172-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    background: #d9ac50;
+    color: #183153;
+    border-radius: 22px;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.veterinarios-v172-identidad h2 {
+    margin: 0 0 8px;
+    color: #183153;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 29px;
+}
+
+.veterinarios-v172-identidad p {
+    margin: 0 0 13px;
+    color: #687587;
+}
+
+.veterinarios-v172-subtitulo {
+    margin: 0 0 24px;
+    color: #183153;
+    font-family: "Josefin Sans", sans-serif;
+    font-size: 23px;
+}
+
+.veterinarios-v172-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.veterinarios-v172-dato {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 19px;
+    background: #f7f4ee;
+    border: 1px solid #eee8df;
+    border-radius: 12px;
+}
+
+.veterinarios-v172-dato span {
+    color: #687587;
+    font-size: 13px;
+}
+
+.veterinarios-v172-dato strong {
+    color: #183153;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .veterinarios-v172-ficha {
+        padding: 20px;
+    }
+
+    .veterinarios-v172-perfil {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .veterinarios-v172-datos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PETCARE V17.2 - ACENTOS BAUHAUS */
+
+.veterinarios-v172-subtitulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.veterinarios-v172-subtitulo::before {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 27px;
+    flex-shrink: 0;
+    background: #C94B3F;
+    border-radius: 3px;
+}
+
+.veterinarios-v172-dato {
+    border-top: 3px solid #183153;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.veterinarios-v172-dato:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(24, 49, 83, 0.08);
+}
+
+.veterinarios-v172-dato:nth-child(2),
+.veterinarios-v172-dato:nth-child(5) {
+    border-top-color: #C94B3F;
+}
+
+.veterinarios-v172-dato:nth-child(3),
+.veterinarios-v172-dato:nth-child(6) {
+    border-top-color: #D9AC50;
+}
+
+.veterinarios-v172-avatar {
+    border-bottom: 5px solid #C94B3F;
+}
+
+.veterinarios-v172-identidad h2 {
+    color: #183153;
+}
+
+
+
+/* PETCARE V17.3 - ACCIONES VETERINARIOS */
+
+.veterinarios-v173-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.veterinarios-v173-acciones a {
+    display: inline-block;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.veterinarios-v173-ver {
+    background: #183153;
+    color: #ffffff;
+}
+
+.veterinarios-v173-editar {
+    background: #d9ac50;
+    color: #183153;
+}
+
+.veterinarios-v173-ver:hover {
+    background: #284a75;
+    color: #ffffff;
+}
+
+.veterinarios-v173-editar:hover {
+    background: #e8bb62;
+    color: #183153;
+}
+
+
+/* PETCARE V17.3 - AJUSTE TABLA */
+
+.veterinarios-v17-tabla .data-table {
+    min-width: 1050px;
+    width: 100%;
+}
+
+.veterinarios-v17-tabla .data-table th,
+.veterinarios-v17-tabla .data-table td {
+    vertical-align: middle;
+}
+
+.veterinarios-v17-tabla .data-table td:first-child {
+    min-width: 140px;
+}
+
+.veterinarios-v17-tabla .data-table td:nth-child(4) {
+    min-width: 135px;
+    white-space: nowrap;
+}
+
+.veterinarios-v173-acciones {
+    flex-wrap: nowrap;
+}
+
+@media (max-width: 1100px) {
+    .veterinarios-v17-tabla {
+        overflow-x: auto;
+    }
+}
+
+
+/* PETCARE V17.3 - ACENTOS ROJOS LISTADO */
+
+/* Linea roja superior de la tabla */
+.veterinarios-v17-tabla .data-table {
+    border-top: 4px solid #C94B3F;
+}
+
+/* Identidad roja en cada profesional */
+.veterinarios-v17-tabla .data-table tbody td:first-child {
+    border-left: 4px solid #C94B3F;
+    padding-left: 12px;
+}
+
+/* Rojo al pasar el cursor por Ver ficha */
+.veterinarios-v173-ver:hover {
+    background: #C94B3F;
+    color: #ffffff;
+}
+
+/* Acento rojo en el titulo Equipo veterinario */
+.veterinarios-v17-encabezado h2::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 4px;
+    margin-top: 10px;
+    background: #C94B3F;
+    border-radius: 3px;
+}
+
+
+
+/* PETCARE V17.4 - FORMULARIO BAUHAUS ROJO */
+
+/* Acentos exclusivos del formulario de veterinarios */
+.veterinarios-v174-formulario .veterinarios-v174-icono {
+    border-bottom: 4px solid #C94B3F;
+}
+
+.veterinarios-v174-formulario .veterinarios-v174-titulo::after {
+    content: "";
+    display: block;
+    width: 52px;
+    height: 4px;
+    margin-top: 10px;
+    background: #C94B3F;
+    border-radius: 3px;
+}
+
+.veterinarios-v174-formulario input:focus,
+.veterinarios-v174-formulario select:focus,
+.veterinarios-v174-formulario textarea:focus {
+    border-color: #C94B3F;
+    outline: 2px solid rgba(201, 75, 63, 0.12);
+    outline-offset: 1px;
+}
+
+.veterinarios-v174-formulario .veterinarios-v17-guardar:hover {
+    background: #C94B3F;
+    color: #ffffff;
+}
+
+
+/* PETCARE V17.5 - LINEA ROJA ANCHO DEL TITULO */
+
+.veterinarios-v174-formulario .veterinarios-v174-titulo {
+    display: table;
+    width: max-content;
+    max-width: 100%;
+}
+
+.veterinarios-v174-formulario .veterinarios-v174-titulo::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin-top: 8px;
+    background: #C94B3F;
+    border-radius: 2px;
+}
+
+
+
+/* PETCARE V17.6 - TITULO EQUIPO VETERINARIO */
+
+/* La linea roja sigue el ancho del titulo */
+.veterinarios-v17-listado .veterinarios-v17-titulo::after {
+    width: 100%;
+}
+
+
+
+/* PETCARE V17.6.1 - LINEA ROJA EQUIPO VETERINARIO */
+
+.veterinarios-v17 .veterinarios-v17-encabezado h2 {
+    display: table;
+    width: max-content;
+    max-width: 100%;
+}
+
+.veterinarios-v17 .veterinarios-v17-encabezado h2::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin-top: 10px;
+    background: #C94B3F;
+    border-radius: 2px;
+}
+
+
+/* PETCARE MENU LATERAL COLORES V1 */
+.sidebar .sidebar-nav .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 9px;
+    transition: background .2s ease, color .2s ease;
+}
+
+.sidebar .sidebar-nav .nav-link .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar .sidebar-nav .nav-link .nav-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(1) .nav-icon {
+    color: #17365D;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(2) .nav-icon {
+    color: #287B65;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(3) .nav-icon {
+    color: #B17D2D;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(4) .nav-icon {
+    color: #B24B43;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(5) .nav-icon {
+    color: #7356A1;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(6) .nav-icon {
+    color: #17365D;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(7) .nav-icon {
+    color: #287B65;
+}
+
+.sidebar .sidebar-nav .nav-link:hover:not(.active) {
+    background: #FFFFFF;
+    color: #17365D;
+}
+
+.sidebar .sidebar-nav .nav-link.active {
+    background: #17365D;
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+.sidebar .sidebar-nav .nav-link.active .nav-icon {
+    color: #E3B54F;
+}
+
+.sidebar .sidebar-nav .nav-link.active svg {
+    stroke: currentColor;
+}
+
+
+
+/* PETCARE RECORDATORIOS 165R.329 */
+
+.recordatorios {
+    display: grid;
+    gap: 24px;
+}
+
+.recordatorios h2,
+.recordatorios h3 {
+    color: #142d4e;
+    margin: 0 0 12px;
+}
+
+.recordatorios .rec-descripcion {
+    color: #718096;
+    margin: 0;
+}
+
+.recordatorios .rec-encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.recordatorios .rec-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.recordatorios .rec-panel {
+    background: #fff;
+    border: 1px solid #e4eaf2;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(20,45,78,.08);
+}
+
+.recordatorios .rec-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font: inherit;
+}
+
+.recordatorios .rec-boton-primario {
+    background: #142d4e;
+    color: #fff;
+}
+
+.recordatorios .rec-boton-verde {
+    background: #16b8aa;
+    color: #fff;
+}
+
+.recordatorios .rec-boton-secundario {
+    background: #fff;
+    color: #142d4e;
+    border-color: #d4deea;
+}
+
+.recordatorios .rec-tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.recordatorios .rec-tabla th,
+.recordatorios .rec-tabla td {
+    padding: 12px;
+    border-bottom: 1px solid #e4eaf2;
+    text-align: left;
+}
+
+.recordatorios .rec-tabla th {
+    background: #f3f6fb;
+    color: #142d4e;
+}
+
+.recordatorios .rec-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.recordatorios .rec-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.recordatorios .rec-campo input,
+.recordatorios .rec-campo select,
+.recordatorios .rec-campo textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #d4deea;
+    border-radius: 9px;
+    padding: 11px 12px;
+    font: inherit;
+    background: #fff;
+    color: #24364b;
+}
+
+.recordatorios .rec-campo input:focus,
+.recordatorios .rec-campo select:focus,
+.recordatorios .rec-campo textarea:focus {
+    outline: 2px solid #16b8aa;
+    outline-offset: 1px;
+}
+
+.recordatorios .rec-error {
+    color: #b42318;
+}
+
+.recordatorios .rec-pie {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+    .recordatorios .rec-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .recordatorios .rec-panel {
+        padding: 16px;
+    }
+}
+
+
+/* PETCARE BAUHAUS 165R.329.4 */
+
+.recordatorios .rec-indicadores-bauhaus {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.recordatorios .rec-kpi {
+    min-width: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e4eaf2;
+    border-top: 5px solid var(--rec-kpi-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(20,45,78,.08);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.recordatorios .rec-kpi-azul {
+    --rec-kpi-color: #17365d;
+}
+
+.recordatorios .rec-kpi-rojo {
+    --rec-kpi-color: #d9543d;
+}
+
+.recordatorios .rec-kpi-verde {
+    --rec-kpi-color: #16b8aa;
+}
+
+.recordatorios .rec-kpi-amarillo {
+    --rec-kpi-color: #e3b54f;
+}
+
+.recordatorios .rec-kpi-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-weight: 700;
+    color: #142d4e;
+}
+
+.recordatorios .rec-figura {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    background: var(--rec-kpi-color);
+}
+
+.recordatorios .rec-circulo {
+    border-radius: 50%;
+}
+
+.recordatorios .rec-cuadrado {
+    border-radius: 2px;
+}
+
+.recordatorios .rec-kpi strong {
+    font-size: 38px;
+    line-height: 1;
+    color: #142d4e;
+}
+
+.recordatorios .rec-kpi small {
+    font-size: 13px;
+    color: #718096;
+}
+
+@media (max-width: 1100px) {
+    .recordatorios .rec-indicadores-bauhaus {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .recordatorios .rec-indicadores-bauhaus {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PETCARE BAUHAUS 165R.329.14 */
+
+.recordatorios .rec-estado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .55px;
+    white-space: nowrap;
+}
+
+.recordatorios .rec-estado-vencido {
+    background: #fce8e5;
+    color: #b42318;
+    border-left: 4px solid #d9543d;
+}
+
+.recordatorios .rec-estado-hoy {
+    background: #fff3d6;
+    color: #895b08;
+    border-left: 4px solid #e3b54f;
+}
+
+.recordatorios .rec-estado-proximo {
+    background: #e2f5f3;
+    color: #087d73;
+    border-left: 4px solid #16b8aa;
+}
+
+.recordatorios .rec-estado-pendiente {
+    background: #fff3d6;
+    color: #895b08;
+}
+
+.recordatorios .rec-estado-realizado {
+    background: #e2f5e9;
+    color: #267345;
+    border-left: 4px solid #287b65;
+}
+
+.recordatorios .rec-estado-cancelado {
+    background: #edf0f4;
+    color: #586579;
+    border-left: 4px solid #718096;
+}
+
+.recordatorios .rec-tabla tbody tr:hover {
+    background: #f5f8fc;
+    transition: background .2s ease;
+}
+
+
+/* PETCARE FILTROS BAUHAUS 165R.330.5 */
+
+.recordatorios .rec-panel-filtros {
+    border-left: 5px solid #17365d;
+}
+
+.recordatorios .rec-filtros-titulo h3 {
+    margin: 0 0 5px;
+    color: #142d4e;
+    font-size: 20px;
+}
+
+.recordatorios .rec-filtros-titulo p {
+    margin: 0 0 18px;
+    color: #718096;
+}
+
+.recordatorios .rec-filtros-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 16px;
+    align-items: end;
+}
+
+.recordatorios .rec-filtro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.recordatorios .rec-filtro-campo label {
+    font-weight: 700;
+    font-size: 13px;
+    color: #142d4e;
+}
+
+.recordatorios .rec-filtro-campo input,
+.recordatorios .rec-filtro-campo select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #fff;
+    color: #24364b;
+    font: inherit;
+}
+
+.recordatorios .rec-filtros-acciones {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.recordatorios .rec-boton-limpiar {
+    background: #edf0f4;
+    color: #142d4e;
+    border: 1px solid #cbd5e1;
+}
+
+@media (max-width: 1050px) {
+    .recordatorios .rec-filtros-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .recordatorios .rec-filtros-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PETCARE FORMULARIO BAUHAUS 165R.331.3 */
+
+.recordatorios.rec-form-bauhaus {
+    gap: 22px;
+}
+
+.rec-form-bauhaus .rec-form-hero {
+    background: #142d4e;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 26px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    border-left: 7px solid #16b8aa;
+}
+
+.rec-form-bauhaus .rec-form-hero h2 {
+    color: #ffffff;
+    font-size: 27px;
+    margin: 9px 0;
+}
+
+.rec-form-bauhaus .rec-form-hero p {
+    color: #dbe8f5;
+    margin: 0;
+}
+
+.rec-form-bauhaus .rec-form-etiqueta {
+    color: #75e0d6;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.rec-form-bauhaus .rec-form-simbolo {
+    width: 66px;
+    height: 66px;
+    min-width: 66px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #e3b54f;
+    color: #142d4e;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.rec-form-bauhaus .rec-form-panel {
+    padding: 30px;
+}
+
+.rec-form-bauhaus .rec-form-seccion + .rec-form-seccion {
+    margin-top: 30px;
+}
+
+.rec-form-bauhaus .rec-form-seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e4eaf2;
+}
+
+.rec-form-bauhaus .rec-form-numero {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: #16b8aa;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.rec-form-bauhaus .rec-form-seccion-datos .rec-form-numero {
+    background: #e3b54f;
+    color: #142d4e;
+}
+
+.rec-form-bauhaus .rec-form-seccion-titulo h3 {
+    font-size: 19px;
+    margin: 0 0 4px;
+    color: #142d4e;
+}
+
+.rec-form-bauhaus .rec-form-seccion-titulo p {
+    color: #718096;
+    font-size: 13px;
+    margin: 0;
+}
+
+.rec-form-bauhaus .rec-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.rec-form-bauhaus .rec-campo-ancho {
+    grid-column: 1 / -1;
+}
+
+.rec-form-bauhaus .rec-campo label {
+    font-weight: 700;
+    color: #142d4e;
+    font-size: 14px;
+}
+
+.rec-form-bauhaus .rec-campo input,
+.rec-form-bauhaus .rec-campo select,
+.rec-form-bauhaus .rec-campo textarea {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 11px 13px;
+    background: #ffffff;
+    color: #24364b;
+    font: inherit;
+}
+
+.rec-form-bauhaus .rec-campo textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.rec-form-bauhaus .rec-campo input:focus,
+.rec-form-bauhaus .rec-campo select:focus,
+.rec-form-bauhaus .rec-campo textarea:focus {
+    outline: 2px solid #16b8aa;
+    outline-offset: 1px;
+}
+
+.rec-form-bauhaus .rec-requerido {
+    color: #d9543d;
+    font-weight: 800;
+}
+
+.rec-form-bauhaus .rec-form-pie {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #e4eaf2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.rec-form-bauhaus .rec-form-pie p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.rec-form-bauhaus .rec-form-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.rec-form-bauhaus .rec-form-botones .rec-boton {
+    min-height: 46px;
+    padding: 12px 22px;
+    font-weight: 700;
+}
+
+@media (max-width: 650px) {
+    .rec-form-bauhaus .rec-form-hero {
+        padding: 22px;
+    }
+
+    .rec-form-bauhaus .rec-form-simbolo {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 24px;
+    }
+
+    .rec-form-bauhaus .rec-form-panel {
+        padding: 20px;
+    }
+
+    .rec-form-bauhaus .rec-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rec-form-bauhaus .rec-campo-ancho {
+        grid-column: auto;
+    }
+
+    .rec-form-bauhaus .rec-form-botones {
+        width: 100%;
+    }
+}
+
+
+/* PETCARE MEJORAS VISUALES 165R.332.1 */
+
+.rec-form-bauhaus .rec-form-simbolo svg {
+    width: 34px;
+    height: 34px;
+    display: block;
+}
+
+.rec-form-bauhaus .rec-ayuda {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 2px;
+}
+
+@media (max-width: 650px) {
+    .rec-form-bauhaus .rec-form-simbolo svg {
+        width: 27px;
+        height: 27px;
+    }
+}
+
+
+/* PETCARE 165R.333.2 - MENU BAUHAUS INTERACTIVO */
+
+.sidebar .sidebar-nav .nav-link {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+        background-color .22s ease,
+        color .22s ease,
+        box-shadow .22s ease;
+}
+
+/* Paleta Bauhaus sobria */
+.sidebar .sidebar-nav .nav-link {
+    --bauhaus-hover: #193451;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(4n+2) {
+    --bauhaus-hover: #B65E4B;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(4n+3) {
+    --bauhaus-hover: #B98745;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(4n+4) {
+    --bauhaus-hover: #287C88;
+}
+
+/* Barra geométrica lateral */
+.sidebar .sidebar-nav .nav-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    width: 4px;
+    height: 60%;
+    background: #FFFFFF;
+    border-radius: 0 3px 3px 0;
+    opacity: 0;
+    transform: scaleY(.35);
+    transition:
+        opacity .22s ease,
+        transform .22s ease;
+    pointer-events: none;
+}
+
+/* Color al pasar el mouse */
+.sidebar .sidebar-nav .nav-link:hover:not(.active),
+.sidebar .sidebar-nav .nav-link:focus-visible:not(.active) {
+    background: var(--bauhaus-hover) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 12px rgba(20,45,78,.12);
+}
+
+/* Mostrar barra */
+.sidebar .sidebar-nav .nav-link:hover::before,
+.sidebar .sidebar-nav .nav-link:focus-visible::before {
+    opacity: 1;
+    transform: scaleY(1);
+}
+
+/* Iconos blancos */
+.sidebar .sidebar-nav .nav-link:hover .nav-icon,
+.sidebar .sidebar-nav .nav-link:focus-visible .nav-icon {
+    color: #FFFFFF !important;
+}
+
+.sidebar .sidebar-nav .nav-link:hover svg,
+.sidebar .sidebar-nav .nav-link:focus-visible svg {
+    stroke: currentColor;
+}
+
+/* Mantener opción activa */
+.sidebar .sidebar-nav .nav-link.active {
+    background: #193451 !important;
+    color: #FFFFFF !important;
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+    .sidebar .sidebar-nav .nav-link,
+    .sidebar .sidebar-nav .nav-link::before {
+        transition: none !important;
+    }
+}
+
+
+/* PETCARE 165R.334.1 - BAUHAUS TRANSLUCIDO */
+
+/* Colores suaves del menú */
+.sidebar .sidebar-nav .nav-link {
+    --bauhaus-hover: #193451;
+    --bauhaus-soft: rgba(25, 52, 81, .13);
+    --bauhaus-text: #193451;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(4n+2) {
+    --bauhaus-hover: #B65E4B;
+    --bauhaus-soft: rgba(182, 94, 75, .15);
+    --bauhaus-text: #873D30;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(4n+3) {
+    --bauhaus-hover: #B98745;
+    --bauhaus-soft: rgba(185, 135, 69, .17);
+    --bauhaus-text: #76521F;
+}
+
+.sidebar .sidebar-nav .nav-link:nth-child(4n+4) {
+    --bauhaus-hover: #287C88;
+    --bauhaus-soft: rgba(40, 124, 136, .15);
+    --bauhaus-text: #21616A;
+}
+
+/* Interacción translúcida */
+.sidebar .sidebar-nav .nav-link:hover:not(.active),
+.sidebar .sidebar-nav .nav-link:focus-visible:not(.active) {
+    background: var(--bauhaus-soft) !important;
+    color: var(--bauhaus-text) !important;
+    box-shadow: inset 3px 0 0 var(--bauhaus-hover);
+}
+
+/* Iconos del mismo color */
+.sidebar .sidebar-nav .nav-link:hover:not(.active) .nav-icon,
+.sidebar .sidebar-nav .nav-link:focus-visible:not(.active) .nav-icon {
+    color: var(--bauhaus-text) !important;
+}
+
+/* Línea geométrica */
+.sidebar .sidebar-nav .nav-link:hover::before,
+.sidebar .sidebar-nav .nav-link:focus-visible::before {
+    background: var(--bauhaus-hover);
+}
+
+/* Opción seleccionada */
+.sidebar .sidebar-nav .nav-link.active {
+    background: rgba(40, 124, 136, .17) !important;
+    color: #193451 !important;
+    box-shadow: inset 4px 0 0 #287C88;
+    border-left: 0 !important;
+}
+
+.sidebar .sidebar-nav .nav-link.active .nav-icon {
+    color: #287C88 !important;
+}
+
+.sidebar .sidebar-nav .nav-link.active::before {
+    opacity: 0;
+}
+
+
+/* =====================================================
+   PETCARE 165R.345.3B - TABLA COMPACTA
+   ===================================================== */
+
+.veterinarios-v17-tabla {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.veterinarios-v17-tabla .data-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+.veterinarios-v17-tabla .data-table th,
+.veterinarios-v17-tabla .data-table td {
+    padding: 12px 7px;
+    font-size: 12px;
+    line-height: 1.45;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(1) {
+    width: 15%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(2) {
+    width: 10%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(3) {
+    width: 16%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(4) {
+    width: 13%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(5) {
+    width: 20%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(6) {
+    width: 9%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(7) {
+    width: 17%;
+}
+
+.veterinarios-v17-tabla .data-table td:first-child,
+.veterinarios-v17-tabla .data-table td:nth-child(4) {
+    min-width: 0;
+}
+
+.veterinarios-v17-tabla .data-table td:nth-child(4) {
+    white-space: normal;
+}
+
+.veterinarios-v173-acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.veterinarios-v173-acciones a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 7px 6px;
+    font-size: 11px;
+    line-height: 1.3;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .veterinarios-v17-tabla .data-table {
+        min-width: 780px;
+    }
+}
+
+/* FIN PETCARE 165R.345.3B */
+
+
+
+/* ==================================================
+   PETCARE 165R.345.3C - COLUMNAS DEFINITIVAS
+   ================================================== */
+
+.veterinarios-v17-tabla {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.veterinarios-v17-tabla .data-table {
+    width: 100%;
+    min-width: 0 !important;
+    table-layout: fixed;
+}
+
+.veterinarios-v17-tabla .data-table th,
+.veterinarios-v17-tabla .data-table td {
+    padding: 11px 6px;
+    font-size: 12px;
+    line-height: 1.4;
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(1) {
+    width: 14%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(2) {
+    width: 10%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(3) {
+    width: 16%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(4) {
+    width: 13%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(5) {
+    width: 20%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(6) {
+    width: 9%;
+}
+
+.veterinarios-v17-tabla .data-table th:nth-child(7) {
+    width: 18%;
+}
+
+.veterinarios-v17-tabla .data-table td:first-child {
+    padding-left: 9px;
+}
+
+.veterinarios-v17-tabla .data-table td:nth-child(4) {
+    white-space: normal !important;
+}
+
+.veterinarios-v173-acciones {
+    display: flex;
+    flex-direction: column !important;
+    gap: 5px;
+    width: 100%;
+}
+
+.veterinarios-v173-acciones a {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 7px 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .veterinarios-v17-tabla .data-table {
+        min-width: 760px !important;
+    }
+}
+
+/* FIN PETCARE 165R.345.3C */
+
+
+
+/* PETCARE 165R.353.6B - SUBMENUS */
+.sidebar-nav .petcare-submenu {
+    margin-left: 20px;
+    margin-top: 2px;
+    margin-bottom: 8px;
+    width: calc(100% - 20px);
+    min-height: 42px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-weight: 500;
+    background: transparent;
+}
+
+.sidebar-nav .petcare-submenu .nav-icon {
+    width: 20px;
+    min-width: 20px;
+}
+
+.sidebar-nav .petcare-submenu.active {
+    background: #e4f8f5;
+    color: #142d4e;
+    border-left: 3px solid #16b8aa;
+}
+
+.sidebar-nav .petcare-submenu:hover {
+    background: #e9f0f1;
+}
+
+
+/* PETCARE 165R.355.1 - ESTILO BAUHAUS GLOBAL */
+
+.petcare-bauhaus-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100px;
+    padding: 22px 30px;
+    margin-bottom: 20px;
+    border-left: 5px solid #eab637;
+    border-radius: 12px;
+    background: #17354b;
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.petcare-bauhaus-content {
+    position: relative;
+    z-index: 1;
+    padding-right: 90px;
+}
+
+.petcare-bauhaus-header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.petcare-bauhaus-header p {
+    margin: 7px 0 0;
+    color: #e3edf3;
+    font-size: 15px;
+}
+
+.petcare-bauhaus-art {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 80px;
+    height: 65px;
+}
+
+.bauhaus-circle {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    top: 0;
+    left: 8px;
+    border-radius: 50%;
+    background: #eab637;
+}
+
+.bauhaus-square {
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    right: 0;
+    bottom: 4px;
+    border-radius: 3px;
+    background: #e65c4f;
+}
+
+.bauhaus-small-circle {
+    position: absolute;
+    width: 23px;
+    height: 23px;
+    left: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: #16b8aa;
+}
+
+/* Botón Volver reutilizable */
+
+.petcare-btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border-radius: 8px;
+    background: #e5eef2;
+    color: #142d4e;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background .2s ease,
+        color .2s ease,
+        transform .2s ease;
+}
+
+.petcare-btn-volver::before {
+    content: "\2190";
+    font-size: 21px;
+    line-height: 1;
+}
+
+.petcare-btn-volver:hover {
+    background: #142d4e;
+    color: #ffffff;
+    transform: translateX(-3px);
+}
+
+.petcare-btn-volver:focus-visible {
+    outline: 3px solid #16b8aa;
+    outline-offset: 3px;
+}
+
+@media (max-width: 700px) {
+    .petcare-bauhaus-header {
+        padding: 18px 20px;
+        min-height: 85px;
+    }
+
+    .petcare-bauhaus-header h1 {
+        font-size: 21px;
+    }
+
+    .petcare-bauhaus-art {
+        transform: translateY(-50%) scale(.7);
+        right: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .petcare-btn-volver {
+        transition: none;
+    }
+}
+
+
+/* PETCARE 165R.355.3 - BAUHAUS GLOBAL */
+
+.petcare-bauhaus-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 112px;
+    padding: 22px 165px 22px 26px;
+    margin-bottom: 18px;
+    background: #17354b;
+    border-left: 5px solid #eab637;
+    border-radius: 12px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.petcare-bauhaus-content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.petcare-bauhaus-header h1 {
+    font-family: 'Josefin Sans', 'Outfit', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #ffffff;
+    margin: 0 0 8px;
+}
+
+.petcare-bauhaus-header p {
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #e3edf3;
+    margin: 0;
+}
+
+.petcare-bauhaus-art {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 135px;
+    height: 95px;
+    background-image: url("../img/petcare_motivo_bauhaus_transparente.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+@media (max-width: 650px) {
+    .petcare-bauhaus-header {
+        padding: 20px 115px 20px 18px;
+        min-height: 100px;
+    }
+
+    .petcare-bauhaus-header h1 {
+        font-size: 21px;
+    }
+
+    .petcare-bauhaus-art {
+        width: 95px;
+        height: 75px;
+        right: 10px;
+    }
+}
+
+
+/* PETCARE 165R.357.9.94 - RECORDATORIOS VISUAL */
+
+/* Pantalla principal: distribución general */
+.recordatorios:not(.rec-form-bauhaus) {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Indicadores sanitarios */
+.recordatorios .rec-indicadores-bauhaus {
+    gap: 14px;
+}
+
+.recordatorios .rec-kpi {
+    padding: 17px 19px;
+    gap: 9px;
+    border-radius: 10px;
+}
+
+.recordatorios .rec-kpi-cabecera {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.recordatorios .rec-kpi strong {
+    font-size: 35px;
+}
+
+.recordatorios .rec-kpi small {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.recordatorios .rec-kpi-verde {
+    --rec-kpi-color: #168A80;
+}
+
+.recordatorios .rec-kpi-rojo {
+    --rec-kpi-color: #C73532;
+}
+
+.recordatorios .rec-kpi-amarillo {
+    --rec-kpi-color: #E2AE4B;
+}
+
+/* Paneles */
+.recordatorios:not(.rec-form-bauhaus) .rec-panel {
+    padding: 19px 21px;
+    border-radius: 11px;
+}
+
+.recordatorios:not(.rec-form-bauhaus) .rec-panel h4 {
+    margin: 0 0 12px;
+    color: #19375E;
+    font-size: 19px;
+}
+
+.recordatorios:not(.rec-form-bauhaus) .rec-panel h5 {
+    margin: 18px 0 9px;
+    color: #19375E;
+    font-size: 16px;
+}
+
+/* Filtros */
+.recordatorios .rec-filtros-form {
+    gap: 12px;
+}
+
+.recordatorios .rec-filtro-campo label {
+    font-size: 15px;
+}
+
+.recordatorios .rec-filtro-campo input,
+.recordatorios .rec-filtro-campo select {
+    font-size: 15px;
+    min-height: 43px;
+}
+
+/* Tablas */
+.recordatorios .rec-tabla {
+    font-size: 15px;
+}
+
+.recordatorios .rec-tabla th,
+.recordatorios .rec-tabla td {
+    padding: 10px 12px;
+    vertical-align: middle;
+    line-height: 1.45;
+}
+
+.recordatorios .rec-tabla th {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Estados */
+.recordatorios .rec-estado {
+    font-size: 13px;
+    letter-spacing: .2px;
+    padding: 6px 10px;
+    font-weight: 700;
+}
+
+/* Botones de creación */
+.recordatorios:not(.rec-form-bauhaus)
+.rec-acciones .rec-boton {
+    background: #E2AE4B;
+    color: #19375E;
+    border-color: #D19B36;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* Edición */
+.recordatorios:not(.rec-form-bauhaus)
+.rec-tabla .rec-boton-secundario {
+    background: #168A80;
+    color: #FFFFFF;
+    border-color: #168A80;
+    padding: 8px 13px;
+    font-size: 14px;
+}
+
+/* Aplicar filtros */
+.recordatorios .rec-filtros-acciones
+.rec-boton-primario {
+    background: #19375E;
+    color: #FFFFFF;
+}
+
+/* Adaptación móvil */
+@media (max-width: 700px) {
+    .recordatorios:not(.rec-form-bauhaus) .rec-panel {
+        padding: 16px;
+    }
+
+    .recordatorios .rec-kpi {
+        padding: 16px;
+    }
+
+    .recordatorios .rec-tabla {
+        font-size: 15px;
+    }
+
+    .recordatorios .rec-filtros-acciones {
+        justify-content: flex-start;
+    }
+}
+
+
+/* PETCARE 165R.357.9.109 - PESTANAS COMPACTAS */
+
+.recordatorios:not(.rec-form-bauhaus) {
+    gap: 13px;
+}
+
+.recordatorios .rec-indicadores-bauhaus {
+    gap: 10px;
+}
+
+.recordatorios .rec-kpi {
+    padding: 13px 16px;
+}
+
+.recordatorios:not(.rec-form-bauhaus) .rec-panel {
+    padding: 15px 18px;
+}
+
+.recordatorios .rec-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 2px solid #e4eaf2;
+    padding-bottom: 8px;
+}
+
+.recordatorios .rec-pestana {
+    appearance: none;
+    border: 1px solid #d7e0ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #19375e;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 11px 17px;
+    cursor: pointer;
+}
+
+.recordatorios .rec-pestana:hover {
+    background: #edf3f8;
+}
+
+.recordatorios .rec-pestana.activa {
+    background: #19375e;
+    border-color: #19375e;
+    color: #ffffff;
+}
+
+.recordatorios .rec-pestana:focus-visible {
+    outline: 3px solid #e2ae4b;
+    outline-offset: 3px;
+}
+
+.recordatorios .rec-panel-pestana[hidden] {
+    display: none !important;
+}
+
+.recordatorios .rec-panel-pestana h4 {
+    margin-bottom: 10px;
+}
+
+.recordatorios .rec-panel-pestana .table-responsive {
+    margin-bottom: 12px;
+}
+
+.recordatorios .rec-acciones .rec-boton-verde {
+    background: #168a80 !important;
+    color: #ffffff !important;
+    border-color: #168a80 !important;
+}
+
+@media (max-width: 700px) {
+    .recordatorios .rec-pestanas {
+        flex-direction: column;
+    }
+
+    .recordatorios .rec-pestana {
+        width: 100%;
+        text-align: left;
+    }
+}
+
+
+/* PETCARE 165R.357.9.114 - PESTANAS DINAMICAS */
+
+.recordatorios .rec-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-bottom: 10px;
+}
+
+.recordatorios .rec-pestana {
+    border: 2px solid #dce4ed;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #19375E;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition:
+        background-color .22s ease,
+        color .22s ease,
+        border-color .22s ease,
+        transform .22s ease,
+        box-shadow .22s ease;
+}
+
+.recordatorios .rec-pestana:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(25,55,94,.14);
+}
+
+/* Recordatorios: azul marino */
+.recordatorios
+.rec-pestana[data-rec-tab="recordatorios"].activa {
+    background: #19375E;
+    border-color: #19375E;
+    color: #ffffff;
+}
+
+/* Historial de vacunas: verde petróleo */
+.recordatorios
+.rec-pestana[data-rec-tab="vacunas"].activa {
+    background: #168A80;
+    border-color: #168A80;
+    color: #ffffff;
+}
+
+/* Controles veterinarios: amarillo Bauhaus */
+.recordatorios
+.rec-pestana[data-rec-tab="controles"].activa {
+    background: #E2AE4B;
+    border-color: #E2AE4B;
+    color: #19375E;
+}
+
+/* Colores al pasar el cursor */
+.recordatorios
+.rec-pestana[data-rec-tab="recordatorios"]:hover {
+    border-color: #19375E;
+}
+
+.recordatorios
+.rec-pestana[data-rec-tab="vacunas"]:hover {
+    border-color: #168A80;
+}
+
+.recordatorios
+.rec-pestana[data-rec-tab="controles"]:hover {
+    border-color: #E2AE4B;
+}
+
+/* Accesibilidad */
+.recordatorios .rec-pestana:focus-visible {
+    outline: 3px solid #E2AE4B;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recordatorios .rec-pestana {
+        transition: none;
+    }
+
+    .recordatorios .rec-pestana:hover {
+        transform: none;
+    }
+}
+
+
+/* PETCARE 165R.357.9.115 - FILTROS BAUHAUS */
+
+/* Ambos botones */
+.recordatorios .rec-filtros-acciones .rec-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 11px 19px;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color .22s ease,
+        border-color .22s ease,
+        color .22s ease,
+        transform .22s ease,
+        box-shadow .22s ease;
+}
+
+/* Aplicar filtros: azul marino */
+.recordatorios .rec-filtros-acciones
+.rec-boton-primario {
+    background: #19375E;
+    border: 2px solid #19375E;
+    color: #FFFFFF;
+}
+
+/* Limpiar: rojo Bauhaus */
+.recordatorios .rec-filtros-acciones
+.rec-boton-limpiar {
+    background: #C73532;
+    border: 2px solid #C73532;
+    color: #FFFFFF;
+}
+
+/* Movimiento al pasar el cursor */
+.recordatorios .rec-filtros-acciones
+.rec-boton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(25,55,94,.18);
+}
+
+/* Azul más intenso */
+.recordatorios .rec-filtros-acciones
+.rec-boton-primario:hover {
+    background: #102844;
+    border-color: #102844;
+    color: #FFFFFF;
+}
+
+/* Rojo más intenso */
+.recordatorios .rec-filtros-acciones
+.rec-boton-limpiar:hover {
+    background: #A92C29;
+    border-color: #A92C29;
+    color: #FFFFFF;
+}
+
+/* Accesibilidad */
+.recordatorios .rec-filtros-acciones
+.rec-boton:focus-visible {
+    outline: 3px solid #E2AE4B;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recordatorios .rec-filtros-acciones
+    .rec-boton {
+        transition: none;
+    }
+
+    .recordatorios .rec-filtros-acciones
+    .rec-boton:hover {
+        transform: none;
+    }
+}
+
+
+/* PETCARE 165R.357.9.116 - DOBLE ESTADO */
+
+/* Estilo general */
+.recordatorios .rec-pestanas .rec-pestana {
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    transition:
+        background-color .22s ease,
+        color .22s ease,
+        border-color .22s ease,
+        transform .22s ease,
+        box-shadow .22s ease;
+}
+
+/* RECORDATORIOS: inactivo */
+.recordatorios
+.rec-pestana[data-rec-tab="recordatorios"]:not(.activa) {
+    background: #EDF3F9;
+    border-color: #19375E;
+    color: #19375E;
+}
+
+/* VACUNAS: inactivo */
+.recordatorios
+.rec-pestana[data-rec-tab="vacunas"]:not(.activa) {
+    background: #E7F5F2;
+    border-color: #168A80;
+    color: #168A80;
+}
+
+/* CONTROLES: inactivo */
+.recordatorios
+.rec-pestana[data-rec-tab="controles"]:not(.activa) {
+    background: #FFF6E3;
+    border-color: #E2AE4B;
+    color: #876015;
+}
+
+/* RECORDATORIOS: activo */
+.recordatorios
+.rec-pestana[data-rec-tab="recordatorios"].activa {
+    background: #19375E;
+    border-color: #19375E;
+    color: #FFFFFF;
+}
+
+/* VACUNAS: activo */
+.recordatorios
+.rec-pestana[data-rec-tab="vacunas"].activa {
+    background: #168A80;
+    border-color: #168A80;
+    color: #FFFFFF;
+}
+
+/* CONTROLES: activo */
+.recordatorios
+.rec-pestana[data-rec-tab="controles"].activa {
+    background: #E2AE4B;
+    border-color: #E2AE4B;
+    color: #19375E;
+}
+
+/* Efecto dinámico */
+.recordatorios .rec-pestana:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(25,55,94,.18);
+    filter: brightness(.97);
+}
+
+.recordatorios .rec-pestana:focus-visible {
+    outline: 3px solid #E2AE4B;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recordatorios .rec-pestana {
+        transition: none;
+    }
+
+    .recordatorios .rec-pestana:hover {
+        transform: none;
+    }
+}
+
+
+/* PETCARE 165R.357.9.117 - FILTROS DOBLE ESTADO */
+
+/* Aplicar filtros: azul claro y borde marino */
+.recordatorios .rec-filtros-acciones
+.rec-boton-primario {
+    background: #EDF3F9 !important;
+    border: 2px solid #19375E !important;
+    color: #19375E !important;
+}
+
+/* Limpiar: rojo claro y borde rojo */
+.recordatorios .rec-filtros-acciones
+.rec-boton-limpiar {
+    background: #FCEDEC !important;
+    border: 2px solid #C73532 !important;
+    color: #C73532 !important;
+}
+
+/* Transiciones para ambos */
+.recordatorios .rec-filtros-acciones
+.rec-boton-primario,
+.recordatorios .rec-filtros-acciones
+.rec-boton-limpiar {
+    transition:
+        background-color .22s ease,
+        color .22s ease,
+        border-color .22s ease,
+        transform .22s ease,
+        box-shadow .22s ease;
+}
+
+/* Aplicar filtros: al pasar el cursor */
+.recordatorios .rec-filtros-acciones
+.rec-boton-primario:hover {
+    background: #19375E !important;
+    border-color: #19375E !important;
+    color: #FFFFFF !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(25,55,94,.20);
+}
+
+/* Limpiar: al pasar el cursor */
+.recordatorios .rec-filtros-acciones
+.rec-boton-limpiar:hover {
+    background: #C73532 !important;
+    border-color: #C73532 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(199,53,50,.20);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .recordatorios .rec-filtros-acciones
+    .rec-boton-primario,
+    .recordatorios .rec-filtros-acciones
+    .rec-boton-limpiar {
+        transition: none;
+    }
+
+    .recordatorios .rec-filtros-acciones
+    .rec-boton-primario:hover,
+    .recordatorios .rec-filtros-acciones
+    .rec-boton-limpiar:hover {
+        transform: none;
+    }
+}
+
+
+/* PETCARE 165R.357.9.122 - BOTONES SUPERIORES */
+
+/* El panel organiza titulo, botones y campos */
+.recordatorios .rec-filtros-superiores {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 18px;
+    row-gap: 14px;
+    align-items: start;
+}
+
+/* Titulo a la izquierda */
+.recordatorios .rec-filtros-superiores
+.rec-filtros-titulo {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+
+/* El formulario participa en la grilla del panel */
+.recordatorios .rec-filtros-superiores
+.rec-filtros-form {
+    display: contents !important;
+}
+
+/* Campos debajo, ocupando todo el ancho */
+.recordatorios .rec-filtros-superiores
+.rec-filtro-campo {
+    grid-row: 2;
+    min-width: 0;
+}
+
+/* Cuatro columnas proporcionadas */
+.recordatorios .rec-filtros-superiores {
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+}
+
+.recordatorios .rec-filtros-superiores
+.rec-filtro-busqueda {
+    grid-column: 1;
+}
+
+.recordatorios .rec-filtros-superiores
+.rec-filtro-busqueda + .rec-filtro-campo {
+    grid-column: 2;
+}
+
+.recordatorios .rec-filtros-superiores
+.rec-filtro-busqueda + .rec-filtro-campo
++ .rec-filtro-campo {
+    grid-column: 3;
+}
+
+.recordatorios .rec-filtros-superiores
+.rec-filtro-busqueda + .rec-filtro-campo
++ .rec-filtro-campo + .rec-filtro-campo {
+    grid-column: 4;
+}
+
+/* Botones alineados arriba a la derecha */
+.recordatorios .rec-filtros-superiores
+.rec-filtros-acciones {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 !important;
+}
+
+/* Mantener titulo y descripcion juntos */
+.recordatorios .rec-filtros-superiores
+.rec-filtros-titulo h3 {
+    margin-top: 0;
+}
+
+.recordatorios .rec-filtros-superiores
+.rec-filtros-titulo p {
+    margin-bottom: 0;
+}
+
+/* Adaptación a pantallas estrechas */
+@media (max-width: 900px) {
+    .recordatorios .rec-filtros-superiores {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .recordatorios .rec-filtros-superiores
+    .rec-filtros-titulo {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .recordatorios .rec-filtros-superiores
+    .rec-filtros-acciones {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .recordatorios .rec-filtros-superiores
+    .rec-filtro-campo {
+        grid-column: auto !important;
+        grid-row: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .recordatorios .rec-filtros-superiores {
+        display: flex !important;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .recordatorios .rec-filtros-superiores
+    .rec-filtros-form {
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .recordatorios .rec-filtros-superiores
+    .rec-filtros-acciones {
+        order: -1;
+        justify-content: flex-start;
+    }
+
+    .recordatorios .rec-filtros-superiores
+    .rec-filtro-campo {
+        width: 100%;
+    }
+}
+
+@media (min-width: 901px) {
+    .recordatorios .rec-filtros-superiores
+    .rec-filtros-titulo {
+        grid-column: 1 / 2;
+    }
+}
+
+/* ==================================================
+   PETCARE_SIDEBAR_SCROLL_V106
+   Barra vertical independiente y visible
+   ================================================== */
+
+@media (min-width: 901px) {
+
+    .app-layout > .sidebar {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .sidebar > .brand,
+    .sidebar > .menu-title,
+    .sidebar > .sidebar-footer {
+        flex-shrink: 0;
+    }
+
+    .sidebar > .sidebar-nav {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        padding-right: 8px;
+        scrollbar-gutter: stable;
+        overscroll-behavior-y: contain;
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+
+    .sidebar-nav > * {
+        flex-shrink: 0;
+    }
+
+    .sidebar-nav::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-track {
+        background: #d9d2c6;
+        border-radius: 10px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb {
+        background: #27868e;
+        border-radius: 10px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb:hover {
+        background: #1b6970;
+    }
+
+    .sidebar > .sidebar-footer {
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+}
+
+/* FIN PETCARE_SIDEBAR_SCROLL_V106 */
+
+
+
+/* ==================================================
+   PETCARE_TREE_PREMIUM_V204
+   Navegacion jerarquica refinada
+   ================================================== */
+
+.pc-tree-dashboard {
+    --pc-color: #24628B;
+    --pc-soft: #DCEBF5;
+}
+
+.pc-tree-acceso {
+    --pc-color: #94621C;
+    --pc-soft: #F7E9CF;
+}
+
+.pc-tree-tutores {
+    --pc-color: #A66C22;
+    --pc-soft: #F9ECD9;
+}
+
+.pc-tree-mascotas {
+    --pc-color: #B34E3D;
+    --pc-soft: #F7DFD8;
+}
+
+.pc-tree-veterinarios {
+    --pc-color: #285C87;
+    --pc-soft: #DCE8F4;
+}
+
+.pc-tree-estetica {
+    --pc-color: #7653A2;
+    --pc-soft: #E9E0F2;
+}
+
+.pc-tree-citas {
+    --pc-color: #147F79;
+    --pc-soft: #D4EAE5;
+}
+
+.pc-tree-historial {
+    --pc-color: #42677E;
+    --pc-soft: #DFE8ED;
+}
+
+.pc-tree-recordatorios {
+    --pc-color: #A66C22;
+    --pc-soft: #F5E7CD;
+}
+
+/* Estructura general */
+
+.sidebar .pc-tree {
+    gap: 9px;
+}
+
+.sidebar .pc-tree-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.sidebar .pc-tree-group:not(:has(.nav-link)) {
+    display: none;
+}
+
+/* Botones principales */
+
+.sidebar .pc-tree .nav-link,
+.sidebar .pc-tree .pc-tree-heading {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+
+    width: 100%;
+    min-height: 47px;
+    margin: 0;
+    padding: 7px 8px;
+    gap: 8px;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+
+    color: #17364B;
+    background: var(--pc-soft);
+    border: 1px solid var(--pc-color);
+    border-radius: 8px;
+
+    box-shadow: none;
+    text-decoration: none;
+    flex-shrink: 0;
+    overflow: visible !important;
+}
+
+.sidebar .pc-tree .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+
+    background: var(--pc-color);
+    color: #FFFFFF !important;
+
+    border-radius: 7px;
+    flex-shrink: 0;
+}
+
+.sidebar .pc-tree .nav-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+}
+
+/* Encabezado control de acceso */
+
+.sidebar .pc-tree-heading::before {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 7px;
+    background-color: var(--pc-color);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8'%3E%3Cpath d='M12 3 20 7v5c0 5-8 10-8 10S4 17 4 12V7Z'/%3E%3Cpath d='m8 12 3 3 5-6'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 19px;
+}
+
+/* Ramas del arbol */
+
+.sidebar .pc-tree .pc-tree-children,
+.sidebar .pc-tree .pc-menu-estetica-sub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    margin: 0 0 0 18px;
+    padding: 7px 0 0 19px;
+
+    border: 0;
+    width: auto;
+    min-width: 0;
+    overflow: visible !important;
+}
+
+.sidebar .pc-tree .pc-tree-children:not(:has(.nav-link)) {
+    display: none;
+}
+
+/* Botones secundarios */
+
+.sidebar .pc-tree .pc-tree-children .nav-link,
+.sidebar .pc-tree .pc-menu-estetica-sub .nav-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 37px;
+    margin: 0;
+    padding: 7px 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+
+    background: #FAF7F1;
+    border: 1px solid var(--pc-color);
+    border-radius: 7px;
+    color: #17364B;
+
+    overflow: visible !important;
+}
+
+/* Submodulos limpios, sin emojis */
+
+.sidebar .pc-tree .pc-tree-children .nav-icon,
+.sidebar .pc-tree .pc-menu-estetica-sub .nav-icon {
+    display: none !important;
+}
+
+/* Eliminar indicadores anteriores */
+
+.sidebar .pc-tree .nav-link::before,
+.sidebar .pc-tree .nav-link::after {
+    content: none;
+}
+
+/* Conectores reales del arbol */
+
+.sidebar .pc-tree .pc-tree-children .nav-link::before,
+.sidebar .pc-tree .pc-menu-estetica-sub .nav-link::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+
+    left: -20px !important;
+    top: -8px !important;
+    width: 19px !important;
+    height: calc(50% + 8px) !important;
+
+    border: 0 !important;
+    border-left: 2px solid var(--pc-color) !important;
+    border-bottom: 2px solid var(--pc-color) !important;
+    border-radius: 0 !important;
+
+    background: transparent !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: none;
+}
+
+.sidebar .pc-tree .pc-tree-children .nav-link:not(:last-child)::after,
+.sidebar .pc-tree .pc-menu-estetica-sub .nav-link:not(:last-child)::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+
+    left: -20px !important;
+    top: 50% !important;
+    bottom: -1px !important;
+    width: 0 !important;
+    height: auto !important;
+
+    border: 0 !important;
+    border-left: 2px solid var(--pc-color) !important;
+    background: transparent !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    pointer-events: none;
+}
+
+/* Estado activo */
+
+.sidebar .pc-tree .nav-link.active {
+    background: var(--pc-color) !important;
+    color: #FFFFFF !important;
+    border-color: var(--pc-color) !important;
+    box-shadow: none !important;
+}
+
+.sidebar .pc-tree .nav-link.active .nav-icon {
+    background: rgba(255,255,255,.18);
+}
+
+/* Hover */
+
+.sidebar .pc-tree .nav-link:hover:not(.active) {
+    background: var(--pc-soft) !important;
+    color: #17364B !important;
+    border-color: var(--pc-color) !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,.10);
+}
+
+.sidebar .pc-tree .nav-link:focus-visible {
+    outline: 2px solid var(--pc-color);
+    outline-offset: 2px;
+}
+
+/* Menu desplegable */
+
+.sidebar .pc-tree .pc-menu-estetica {
+    width: 100%;
+    overflow: visible;
+}
+
+.sidebar .pc-tree .pc-menu-estetica:not([open])
+.pc-menu-estetica-sub {
+    display: none;
+}
+
+.sidebar .pc-tree .pc-menu-estetica summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.sidebar .pc-tree .pc-menu-estetica summary::-webkit-details-marker {
+    display: none;
+}
+
+.sidebar .pc-tree .pc-menu-estetica[open] summary
+span[aria-hidden="true"] {
+    transform: rotate(180deg);
+}
+
+/* FIN PETCARE_TREE_PREMIUM_V204 */
+
+
+/* ==================================================
+   PETCARE_MENU_COUNTER_STYLE_V215
+   Contadores dinamicos de solicitudes pendientes
+   ================================================== */
+
+.sidebar .pc-tree .nav-link:has(.pc-tree-counter) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sidebar .pc-tree .nav-link:has(.pc-tree-counter)
+> span:not(.pc-tree-counter):not(.nav-icon) {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.sidebar .pc-tree .nav-link .pc-tree-counter {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    margin-left: auto;
+
+    box-sizing: border-box;
+    border-radius: 20px;
+
+    background: var(--pc-color, #147F79);
+    color: #FFFFFF !important;
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.sidebar .pc-tree .nav-link.active .pc-tree-counter {
+    background: #FFFFFF !important;
+    color: var(--pc-color, #147F79) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar .pc-tree .nav-link .pc-tree-counter {
+        transition: none;
+    }
+}
+
+/* FIN PETCARE_MENU_COUNTER_STYLE_V215 */
+
+
+/* ==================================================
+   PETCARE_COLLAPSED_COUNTER_STYLE_V216
+   Indicadores en ramas contraidas
+   ================================================== */
+
+.sidebar .pc-tree .pc-tree-parent-row
+> .nav-link:has(.pc-tree-counter-parent),
+
+.sidebar .pc-tree .pc-tree-parent-row
+> .pc-tree-heading:has(.pc-tree-counter-parent) {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-right: 36px !important;
+}
+
+.sidebar .pc-tree .pc-tree-parent-row
+.pc-tree-counter-parent {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    margin-left: auto;
+
+    box-sizing: border-box;
+    border-radius: 20px;
+
+    background: var(--pc-color, #147F79);
+    color: #FFFFFF !important;
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.sidebar .pc-tree .pc-tree-parent-row
+> .nav-link:has(.pc-tree-counter-parent)
+> span:not(.nav-icon):not(.pc-tree-counter) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.sidebar .pc-tree .pc-tree-parent-row
+> .nav-link.active .pc-tree-counter-parent {
+    background: #FFFFFF !important;
+    color: var(--pc-color, #147F79) !important;
+}
+
+.sidebar .pc-tree .pc-tree-parent-row
+> .pc-tree-heading:has(.pc-tree-counter-parent) {
+    font-size: 14px;
+}
+
+/* FIN PETCARE_COLLAPSED_COUNTER_STYLE_V216 */
+
+
+/* ==================================================
+   PETCARE_ACTIVE_BRANCH_V217
+   Identificacion visual de la rama activa
+   ================================================== */
+
+.sidebar .pc-tree .pc-tree-group:has(
+    .pc-tree-children .nav-link.active
+) > .pc-tree-parent-row > .nav-link:not(.active),
+
+.sidebar .pc-tree .pc-tree-group:has(
+    .pc-tree-children .nav-link.active
+) > .pc-tree-parent-row > .pc-tree-heading,
+
+.sidebar .pc-tree .pc-menu-estetica:has(
+    .pc-menu-estetica-sub .nav-link.active
+) > summary.nav-link:not(.active) {
+
+    background: var(--pc-soft);
+
+    background: color-mix(
+        in srgb,
+        var(--pc-color) 17%,
+        var(--pc-soft, #FAF7F1)
+    ) !important;
+
+    border-color: var(--pc-color) !important;
+
+    box-shadow:
+        inset 0 0 0 1px var(--pc-color);
+
+    font-weight: 700;
+}
+
+/* FIN PETCARE_ACTIVE_BRANCH_V217 */
+
+
+/* PETCARE_TOPBAR_V13167 */
+
+.topbar {
+    gap: 18px;
+}
+
+#pc-shell-session-panel:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+    background: transparent;
+    padding: 6px 0;
+    border: 0;
+    border-radius: 0;
+}
+
+#pc-shell-session-panel[hidden] {
+    display: none;
+}
+
+.pc-session-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 50%;
+    background: #19375E;
+    color: #FFFFFF;
+}
+
+.pc-session-identidad {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-width: 0;
+}
+
+#pc-shell-usuario {
+    color: #19375E;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+#pc-shell-estado {
+    display: block;
+    color: #52675F;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: 240px;
+    overflow-wrap: anywhere;
+}
+
+#pc-shell-logout {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#pc-shell-logout:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#pc-shell-logout:focus-visible {
+    outline: 3px solid #E2AE4B;
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+
+    .topbar {
+        height: auto;
+        min-height: 76px;
+        flex-wrap: wrap;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    #pc-shell-session-panel:not([hidden]) {
+        gap: 9px;
+        flex-wrap: wrap;
+    }
+
+    .pc-session-avatar {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+}
+
+
+
+/* PETCARE_LOGOUT_V13168 */
+
+#pc-shell-logout {
+    transition:
+        background-color .22s ease,
+        color .22s ease,
+        border-color .22s ease,
+        box-shadow .22s ease,
+        transform .22s ease;
+}
+
+#pc-shell-logout:not(:disabled):hover {
+    background: #C73532;
+    color: #FFFFFF;
+    border-color: #C73532;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(199,53,50,.25);
+}
+
+#pc-shell-logout:not(:disabled):hover svg {
+    color: #FFFFFF;
+    stroke: currentColor;
+}
+
+#pc-shell-logout:not(:disabled):active {
+    transform: translateY(0) scale(.96);
+    box-shadow: none;
+    background: #A92B29;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #pc-shell-logout {
+        transition: none;
+    }
+
+    #pc-shell-logout:not(:disabled):hover,
+    #pc-shell-logout:not(:disabled):active {
+        transform: none;
+    }
+}
+
+
+
+/* PETCARE_LOGOUT_V13169 */
+
+#pc-shell-logout:not(:disabled):hover {
+    background: #C73532 !important;
+    color: #FFFFFF !important;
+    border-color: #C73532 !important;
+}
+
+#pc-shell-logout:not(:disabled):hover span {
+    color: #FFFFFF !important;
+}
+
+#pc-shell-logout svg {
+    opacity: 1 !important;
+    visibility: visible !important;
+    flex-shrink: 0;
+}
+
+#pc-shell-logout:not(:disabled):hover svg {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+#pc-shell-logout:not(:disabled):active {
+    background: #A92B29 !important;
+}
+

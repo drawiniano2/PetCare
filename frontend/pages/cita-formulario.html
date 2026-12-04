@@ -1,0 +1,2266 @@
+<!-- PETCARE 165R.357.9.242 - MENU CITAS -->
+
+
+
+<!DOCTYPE html>
+
+
+<html lang="es">
+
+
+<head>
+
+
+    <meta charset="UTF-8">
+
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+    <title>Citas | PetCare</title>
+
+
+    <link rel="stylesheet" href="../css/petcare.css?v=1.3.169">
+
+
+<style>
+/* PETCARE 165R.338.4B - LISTADO TUTORES BAUHAUS */
+
+/* Encabezado más compacto */
+.tutores-listado-bauhaus {
+    border: 1px solid #e2dbd0;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(20,45,78,.05);
+}
+
+.tutores-listado-bauhaus .tutores-cabecera {
+    margin-bottom: 16px;
+    gap: 12px;
+}
+
+/* Contador azul translúcido */
+.tutores-listado-bauhaus .tutores-total {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 21px;
+}
+
+.tutores-listado-bauhaus .tutores-total-numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 43px;
+    min-height: 38px;
+    padding: 5px 12px;
+    border: 1px solid #a9cbdc;
+    border-radius: 9px;
+    background: #e2f0f8;
+    color: #193451;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* Buscador equilibrado */
+.tutores-listado-bauhaus .tutores-busqueda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.tutores-listado-bauhaus .tutores-busqueda input {
+    flex: 1;
+    min-width: 180px;
+    min-height: 46px;
+    background: #fffdf9;
+    border-color: #d9d2c6;
+}
+
+.tutores-listado-bauhaus .tutores-busqueda button {
+    min-height: 44px;
+    padding: 10px 19px;
+}
+
+.tutores-listado-bauhaus .tutores-busqueda a {
+    padding: 10px 12px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Tabla */
+.tutores-listado-bauhaus .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.tutores-listado-bauhaus .data-table thead th {
+    background: #eee9e1;
+    color: #193451;
+    font-weight: 700;
+}
+
+.tutores-listado-bauhaus .data-table tbody tr:nth-child(even) {
+    background: #f7f5f1;
+}
+
+.tutores-listado-bauhaus .data-table tbody tr:hover {
+    background: #eaf3f4;
+}
+
+.tutores-listado-bauhaus .data-table td {
+    vertical-align: middle;
+}
+
+/* Botones Ver y Editar */
+.tutores-listado-bauhaus .tutor-accion-ver,
+.tutores-listado-bauhaus .tutor-accion-editar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 8px 13px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tutores-listado-bauhaus .tutor-accion-ver {
+    background: #e2edf4;
+    color: #193451;
+}
+
+.tutores-listado-bauhaus .tutor-accion-editar {
+    background: #f3e5c9;
+    color: #193451;
+    margin-left: 7px;
+}
+
+.tutores-listado-bauhaus .tutor-accion-ver:hover {
+    background: #c6dfe9;
+}
+
+.tutores-listado-bauhaus .tutor-accion-editar:hover {
+    background: #e8ce94;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 760px) {
+    .tutores-listado-bauhaus .tutores-cabecera {
+        align-items: flex-start;
+    }
+
+    .tutores-listado-bauhaus .tutores-busqueda {
+        flex-wrap: wrap;
+    }
+
+    .tutores-listado-bauhaus .tutores-busqueda input {
+        flex-basis: 100%;
+    }
+}
+</style>
+
+<!-- PETCARE_TUTORES_VISUAL_V13661 -->
+
+<style>
+
+#pc-tutores-panel .tutores-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+#pc-tutores-panel .tutores-toolbar h2 {
+    margin: 0;
+}
+
+#pc-tutores-crear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+}
+
+#pc-tutores-paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#pc-tutores-paginacion button {
+    min-height: 38px;
+    padding: 8px 16px;
+    border: 1px solid #19375E;
+    border-radius: 7px;
+    background: #19375E;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+#pc-tutores-paginacion button:not(:disabled):hover {
+    background: #168A80;
+    border-color: #168A80;
+}
+
+#pc-tutores-paginacion button:disabled {
+    background: #f0ede6;
+    border-color: #d9d2c6;
+    color: #817b71;
+    cursor: not-allowed;
+}
+
+#pc-tutores-pagina {
+    font-weight: 600;
+    color: #19375E;
+}
+
+.sidebar-nav .nav-link.pc-mascotas-preview {
+    box-shadow: inset 4px 0 0 #B64B3A;
+    background: #F2CFC7;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+
+    #pc-tutores-panel .tutores-toolbar {
+        align-items: flex-start;
+    }
+
+    #pc-tutores-paginacion {
+        justify-content: center;
+    }
+}
+
+</style>
+
+<style>
+/* PETCARE 165R.342.3A - LISTADO MASCOTAS CORREGIDO */
+
+.mascotas-v14 {
+    max-width: none;
+    padding: 24px;
+    border-radius: 16px;
+}
+
+.mascotas-v14 .mascotas-v14-encabezado {
+    margin-bottom: 16px;
+}
+
+.mascotas-v14 .panel-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 22px;
+}
+
+.mascotas-v14 .mascotas-contador {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 12px;
+    background: #e3f0f7;
+    border: 1px solid #b5d5e6;
+    border-radius: 9px;
+    color: #193451;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.mascotas-v14 .mascotas-v14-buscador {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mascotas-v14 .mascotas-v14-buscador input {
+    min-height: 47px;
+    font-size: 15px;
+}
+
+.mascotas-v14 .mascotas-v14-buscador .tutor-btn-primary,
+.mascotas-v14 .mascotas-v14-buscador .tutor-btn-secondary {
+    min-height: 47px;
+    padding: 10px 18px;
+}
+
+.mascotas-v14 .data-table {
+    width: 100%;
+}
+
+.mascotas-v14 .data-table thead th {
+    background: #eee9e1;
+    color: #193451;
+    font-weight: 700;
+}
+
+.mascotas-v14 .data-table tbody tr:nth-child(even) {
+    background: rgba(25, 52, 81, .035);
+}
+
+.mascotas-v14 .data-table tbody tr:hover {
+    background: rgba(40, 124, 136, .075);
+}
+
+.mascotas-v14 .mascota-ver-ficha {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 11px;
+    border: 1px solid #c5dce9;
+    border-radius: 7px;
+    background: #e3eff7;
+    color: #193451;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.mascotas-v14 .mascota-ver-ficha:hover {
+    background: #cfe5f1;
+    text-decoration: none;
+}
+
+.mascotas-v14 .mascota-ver-ficha svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+}
+
+@media (max-width: 760px) {
+    .mascotas-v14 {
+        padding: 16px;
+    }
+
+    .mascotas-v14 .mascotas-v14-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mascotas-v14 .mascotas-v14-buscador input {
+        flex-basis: 100%;
+    }
+}
+
+/* FIN PETCARE 165R.342.3A */
+
+/* PETCARE MASCOTAS REST V1.2.69 */
+
+.mascotas-v14 [data-rest-mensaje] {
+    padding: 10px 14px;
+    margin: 0 0 14px;
+    border: 1px solid #c5dce9;
+    border-radius: 8px;
+    background: #e3eff7;
+    color: #193451;
+    font-size: 14px;
+}
+
+.mascotas-v14 [data-rest-paginacion] {
+    margin-top: 18px;
+}
+
+.mascotas-v14 .mascotas-rest-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.mascotas-v14 [data-rest-pagina] {
+    color: #193451;
+    font-weight: 600;
+}
+
+.mascotas-v14 .mascotas-rest-controles button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.mascotas-v14 [hidden] {
+    display: none !important;
+}
+
+/* FIN PETCARE MASCOTAS REST V1.2.69 */
+
+</style>
+
+<style>
+/* PETCARE_MASCOTAS_VISUAL_V13100 */
+
+#pc-mascotas-panel .mascotas-v14-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+#pc-mascotas-panel .mascotas-v14-encabezado h2 {
+    margin: 0 0 8px;
+}
+
+#pc-mascotas-panel .mascotas-v14-encabezado p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+#pc-mascotas-panel .mascotas-v14-buscador {
+    align-items: center;
+}
+
+#pc-mascotas-panel .mascotas-v14-buscador input {
+    flex: 1;
+    min-width: 180px;
+}
+
+#pc-mascotas-panel .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+#pc-mascotas-panel .data-table th,
+#pc-mascotas-panel .data-table td {
+    padding: 14px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+#pc-mascotas-panel button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+#pc-mascotas-panel [hidden] {
+    display: none !important;
+}
+
+@media (max-width: 760px) {
+    #pc-mascotas-panel .mascotas-v14-encabezado {
+        align-items: flex-start;
+    }
+
+    #pc-mascotas-panel .mascotas-v14-buscador input {
+        flex-basis: 100%;
+    }
+}
+
+/* FIN PETCARE_MASCOTAS_VISUAL_V13100 */
+</style>
+
+</head>
+
+
+<body>
+
+
+    <div class="app-layout" data-petcare-shell>
+
+
+
+
+
+        <aside class="sidebar">
+
+
+            <div class="brand">
+
+
+    <a href="#" data-petcare-route="dashboard" aria-disabled="true" tabindex="-1" class="brand-logo-link" aria-label="PetCare - Inicio">
+
+
+        <img src="../img/petcare_logo_bauhaus.png"
+
+
+             alt="PetCare Clínica Veterinaria"
+
+
+             class="brand-logo">
+
+
+    </a>
+
+
+</div>
+
+
+
+
+
+
+<div class="menu-title pc-tree-toolbar">
+    <span>MENÚ PRINCIPAL</span>
+    <div class="pc-tree-global-actions">
+        <button type="button" id="pc-expand-all"
+                title="Expandir todas las ramas"
+                aria-label="Expandir todas las ramas">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 6 5 5 5-5 m-10 7 5 5 5-5"/>
+            </svg>
+        </button>
+        <button type="button" id="pc-collapse-all"
+                title="Contraer todas las ramas"
+                aria-label="Contraer todas las ramas">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m7 11 5-5 5 5 m-10 7 5-5 5 5"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
+
+
+
+
+
+<!-- PETCARE_TREE_V201 -->
+<!-- PETCARE_MENU_BADGES_V215 -->
+<nav class="sidebar-nav pc-tree" aria-label="Menu principal">
+<div class="pc-tree-group pc-tree-dashboard">
+                <a href="#" data-petcare-route="dashboard" aria-disabled="true" tabindex="-1" class="nav-link"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-8h6v8"/></svg></span><span>Panel principal</span></a>
+</div>
+
+
+<div class="pc-tree-group pc-tree-acceso">
+<div class="pc-tree-parent-row" style="position:relative;width:100%;"><div class="pc-tree-heading">Control de acceso</div>
+
+        <button type="button"
+                class="pc-tree-toggle"
+                aria-controls="pc-tree-branch-acceso"
+                aria-expanded="true"
+                aria-label="Contraer Control de acceso"
+                title="Contraer Control de acceso"
+                style="position:absolute;right:5px;top:50%;
+                       transform:translateY(-50%);
+                       width:28px;height:30px;padding:0;
+                       display:flex;align-items:center;
+                       justify-content:center;
+                       background:transparent;border:0;
+                       color:var(--pc-color);
+                       cursor:pointer;z-index:5;">
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </button>
+
+    </div>
+<div class="pc-tree-children" id="pc-tree-branch-acceso">
+                <!-- PETCARE 165R.354.1 - ACCESOS -->
+                <a href="#" data-petcare-route="solicitudes_acceso_lista" aria-disabled="true" tabindex="-1"
+                   class="nav-link petcare-submenu">
+                    <span class="nav-icon">🔐</span>
+                    <span>Solicitudes de acceso</span>
+
+                </a>
+</div>
+</div>
+
+
+<div class="pc-tree-group pc-tree-tutores">
+
+
+
+                <div class="pc-tree-parent-row" style="position:relative;width:100%;"><a href="#" data-petcare-route="tutores:lista" aria-disabled="true" tabindex="-1" class="nav-link"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><span>Tutores</span></a><button type="button" class="pc-tree-toggle" aria-controls="pc-tree-branch-tutores" aria-expanded="true" aria-label="Contraer Tutores" style="position:absolute;right:5px;top:50%;transform:translateY(-50%);width:28px;height:30px;background:transparent;border:0;color:var(--pc-color);cursor:pointer;z-index:5;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="pc-tree-children" id="pc-tree-branch-tutores"><a href="#" data-petcare-route="tutores:lista" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Listado de tutores</span></a>
+<a href="#" data-petcare-route="tutores:crear" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Registrar tutor</span></a></div>
+
+
+
+</div>
+
+<div class="pc-tree-group pc-tree-mascotas">
+
+
+
+                <div class="pc-tree-parent-row" style="position:relative;width:100%;"><a href="#" data-petcare-route="mascotas:lista" aria-disabled="true" tabindex="-1" class="nav-link"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="17" r="4"/><circle cx="5" cy="9" r="1.5"/><circle cx="10" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="20" cy="9" r="1.5"/></svg></span><span>Mascotas</span></a>
+
+        <button type="button"
+                class="pc-tree-toggle"
+                aria-controls="pc-tree-branch-mascotas"
+                aria-expanded="true"
+                aria-label="Contraer Mascotas"
+                title="Contraer Mascotas"
+                style="position:absolute;right:5px;top:50%;
+                       transform:translateY(-50%);
+                       width:28px;height:30px;padding:0;
+                       display:flex;align-items:center;
+                       justify-content:center;
+                       background:transparent;border:0;
+                       color:var(--pc-color);
+                       cursor:pointer;z-index:5;">
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </button>
+
+    </div>
+
+
+
+<div class="pc-tree-children" id="pc-tree-branch-mascotas"><a href="#" data-petcare-route="mascotas:lista" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Listado de mascotas</span></a>
+<a href="#" data-petcare-route="mascotas:crear" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Registrar mascota</span></a>
+
+
+                <a href="#" data-petcare-route="mascotas:solicitudes_lista" aria-disabled="true" tabindex="-1"
+                   class="nav-link petcare-submenu">
+                    <span class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="20" height="20"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+                            <rect x="5" y="3" width="14" height="18" rx="2"/>
+                            <path d="M9 8h6M9 12h6M9 16h4"/>
+                        </svg>
+                    </span>
+                    <span>Solicitudes de mascotas</span>
+
+                </a>
+
+</div>
+</div>
+
+<div class="pc-tree-group pc-tree-veterinarios">
+
+
+
+                <div class="pc-tree-parent-row" style="position:relative;width:100%;"><a href="#" data-petcare-route="veterinarios:lista" aria-disabled="true" tabindex="-1" class="nav-link active" aria-current="page"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg></span><span>Veterinarios</span></a>
+
+        <button type="button"
+                class="pc-tree-toggle"
+                aria-controls="pc-tree-branch-veterinarios"
+                aria-expanded="true"
+                aria-label="Contraer Veterinarios"
+                title="Contraer Veterinarios"
+                style="position:absolute;right:5px;top:50%;
+                       transform:translateY(-50%);
+                       width:28px;height:30px;padding:0;
+                       display:flex;align-items:center;
+                       justify-content:center;
+                       background:transparent;border:0;
+                       color:var(--pc-color);
+                       cursor:pointer;z-index:5;">
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </button>
+
+    </div>
+
+<div class="pc-tree-children" id="pc-tree-branch-veterinarios"><a href="#" data-petcare-route="veterinarios:lista" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Listado de veterinarios</span></a>
+<a href="#" data-petcare-route="veterinarios:crear" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Registrar veterinario</span></a>
+
+
+
+                <a href="#" data-petcare-route="horarios:lista" aria-disabled="true" tabindex="-1" class="nav-link"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg></span><span>Horarios veterinarios</span></a>
+
+
+
+</div>
+</div>
+
+
+<div class="pc-tree-group pc-tree-estetica">
+                <!-- PETCARE 165R.357.9.227 - MENU DESPLEGABLE -->
+
+<details class="pc-menu-estetica"
+    >
+    <summary class="nav-link">
+        <span class="nav-icon">✂</span>
+        <span>Servicios y estética</span>
+        <span aria-hidden="true" style="margin-left:auto">▾</span>
+    </summary>
+
+    <div class="pc-menu-estetica-sub">
+
+        <a href="#" data-petcare-route="citas:personal_estetica" aria-disabled="true" tabindex="-1"
+           class="nav-link">
+            Personal de estética
+        </a>
+
+
+
+        <a href="#" data-petcare-route="citas:horarios_estetica" aria-disabled="true" tabindex="-1"
+           class="nav-link">
+            Horarios de estética
+        </a>
+
+
+        <!-- PETCARE 165R.357.9.233B - CATALOGO -->
+
+        <a href="#" data-petcare-route="citas:catalogo_servicios" aria-disabled="true" tabindex="-1"
+           class="nav-link">
+            Catálogo de servicios
+        </a>
+
+    </div>
+</details>
+
+</div>
+
+
+
+<div class="pc-tree-group pc-tree-citas">
+                <div class="pc-tree-parent-row" style="position:relative;width:100%;"><a href="#" data-petcare-route="citas:lista" aria-disabled="true" tabindex="-1" class="nav-link"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span><span>Citas</span></a>
+
+        <button type="button"
+                class="pc-tree-toggle"
+                aria-controls="pc-tree-branch-citas"
+                aria-expanded="true"
+                aria-label="Contraer Citas"
+                title="Contraer Citas"
+                style="position:absolute;right:5px;top:50%;
+                       transform:translateY(-50%);
+                       width:28px;height:30px;padding:0;
+                       display:flex;align-items:center;
+                       justify-content:center;
+                       background:transparent;border:0;
+                       color:var(--pc-color);
+                       cursor:pointer;z-index:5;">
+            <svg width="17" height="17"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="2.2"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </button>
+
+    </div>
+<div class="pc-tree-children" id="pc-tree-branch-citas"><a href="#" data-petcare-route="citas:lista" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Agenda de citas</span></a>
+<a href="#" data-petcare-route="citas:crear" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Nueva cita</span></a>
+<a href="#" data-petcare-route="citas:completadas" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Citas completadas</span></a>
+<a href="#" data-petcare-route="citas:canceladas" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Citas canceladas</span></a>
+<a href="#" data-petcare-route="citas:archivadas" data-petcare-disponible="true" aria-disabled="true" tabindex="-1" class="nav-link petcare-submenu"><span class="nav-icon">&#8226;</span><span>Citas archivadas</span></a>
+
+                <!-- PETCARE 165R.353.2 - SOLICITUDES CITAS -->
+                <a href="#" data-petcare-route="citas:solicitudes_lista" aria-disabled="true" tabindex="-1"
+                   class="nav-link petcare-submenu">
+                    <span class="nav-icon">📋</span>
+                    <span>Solicitudes de citas</span>
+
+                </a>
+
+</div>
+</div>
+
+
+<div class="pc-tree-group pc-tree-historial">
+
+
+
+                <a href="#" data-petcare-route="historial_clinico:lista" aria-disabled="true" tabindex="-1" class="nav-link"><span class="nav-icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h5M9 14h6M9 18h6"/></svg></span><span>Historial clínico</span></a>
+
+
+
+</div>
+
+<div class="pc-tree-group pc-tree-recordatorios">
+
+
+                <a href="#" data-petcare-route="recordatorios_lista" aria-disabled="true" tabindex="-1"
+                   class="nav-link">
+                    <span class="nav-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="20" height="20" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3 20 7v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V7l8-4Z"/>
+                            <path d="M12 8v8M8 12h8"/>
+                        </svg>
+                    </span>
+                    <span>Vacunas y controles</span>
+                </a>
+
+
+</div>
+</nav>
+<!-- FIN PETCARE_TREE_V201 -->
+
+
+
+
+
+            <div class="sidebar-footer">
+
+
+                PetCare - Sistema Veterinario
+
+
+            </div>
+
+
+        </aside>
+
+
+
+
+
+        <div class="main-area" id="pc-shell-contenido">
+
+
+            <header class="topbar">
+
+
+                <div class="topbar-title">
+Gesti&oacute;n de Citas
+</div>
+
+
+
+<div class="topbar-user" id="pc-shell-session-panel">
+
+    <span class="pc-session-avatar" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="22" height="22"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+        </svg>
+    </span>
+
+    <span class="pc-session-identidad">
+
+        <span id="pc-shell-usuario">PetCare</span>
+
+        <span id="pc-shell-estado"
+              role="status"
+              aria-live="polite">
+            Verificando sesi&oacute;n...
+        </span>
+
+    </span>
+
+    <button id="pc-shell-logout" disabled type="button"
+
+                                    style="display:inline-flex;
+
+                                           align-items:center;
+
+                                           gap:7px;
+
+                                           padding:8px 12px;
+
+                                           border:1px solid #cbd5e1;
+
+                                           border-radius:8px;
+
+                                           background:#ffffff;
+
+                                           color:#142d4e;
+
+                                           font:inherit;
+
+                                           font-size:13px;
+
+                                           font-weight:600;
+
+                                           cursor:pointer;">
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+
+                                     width="16" height="16"
+
+                                     viewBox="0 0 24 24"
+
+                                     fill="none"
+
+                                     stroke="currentColor"
+
+                                     stroke-width="1.8"
+
+                                     stroke-linecap="round"
+
+                                     stroke-linejoin="round"
+
+                                     aria-hidden="true">
+
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+
+                                    <path d="m16 17 5-5-5-5"/>
+
+                                    <path d="M21 12H9"/>
+
+                                </svg>
+
+                                Cerrar sesi&oacute;n
+
+                            </button>
+
+</div>
+
+
+
+            </header>
+
+
+
+
+
+            <main class="content">
+
+<section class="page-heading">
+    <h1 id="pc-cita-titulo">Nueva cita</h1>
+    <p>Programaci&oacute;n de atenciones y servicios.</p>
+</section>
+
+<section class="panel">
+    <h2>Informaci&oacute;n de la cita</h2>
+
+    <p id="pc-cita-estado" role="status" aria-live="polite">
+        Conexi&oacute;n pendiente.
+    </p>
+
+    <form id="pc-cita-formulario" onsubmit="return false">
+
+        <div class="pc-citas-grid">
+
+            <label>Mascota
+                <select name="mascota" required disabled>
+                    <option value="">Seleccione mascota</option>
+                </select>
+            </label>
+
+            <label>Servicio
+                <select name="servicio" required disabled>
+                    <option value="">Seleccione servicio</option>
+                </select>
+            </label>
+
+            <label id="pc-cita-veterinario">
+                Veterinario
+                <select name="veterinario" disabled>
+                    <option value="">Seleccione profesional</option>
+                </select>
+            </label>
+
+            <label id="pc-cita-personal" hidden>
+                Personal de est&eacute;tica
+                <select name="personal_servicio" disabled>
+                    <option value="">Seleccione profesional</option>
+                </select>
+            </label>
+
+            <label>Fecha
+                <input type="date" name="fecha"
+                       required disabled>
+            </label>
+
+            <label>Hora disponible
+                <select name="hora_inicio" required disabled>
+                    <option value="">Seleccione horario</option>
+                </select>
+            </label>
+
+            <label>Duraci&oacute;n en minutos
+                <input type="number" name="duracion_minutos"
+                       min="1" max="480" value="30"
+                       required disabled>
+            </label>
+
+            <label>Motivo
+                <input type="text" name="motivo"
+                       required disabled>
+            </label>
+
+            <label class="pc-citas-completo">Observaciones
+                <textarea name="observaciones"
+                          rows="4" disabled></textarea>
+            </label>
+
+        </div>
+
+        <div class="pc-citas-acciones">
+            <a href="citas.html">Cancelar</a>
+            <button type="submit"
+                    class="pc-citas-primario" disabled>
+                Guardar cita
+            </button>
+        </div>
+
+    </form>
+</section>
+<style>
+.petcare-citas {
+    color: #17365D;
+    font-family: 'Josefin Sans', Arial, sans-serif;
+}
+.petcare-citas .pc-titulo {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.petcare-citas .pc-subtitulo {
+    color: #65748A;
+    margin-bottom: 24px;
+}
+.petcare-citas .pc-tarjeta {
+    background: #FFFFFF;
+    border: 1px solid #E9E2D5;
+    border-top: 4px solid #C84B43;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(23,54,93,.06);
+}
+.petcare-citas .pc-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+.petcare-citas .pc-boton {
+    display: inline-block;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 17px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+.petcare-citas .pc-dorado {
+    background: #DCAE50;
+    color: #17365D;
+}
+.petcare-citas .pc-azul {
+    background: #17365D;
+    color: #FFFFFF;
+}
+.petcare-citas .pc-gris {
+    background: #F0F2F5;
+    color: #17365D;
+}
+.petcare-citas .pc-buscador {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.petcare-citas input,
+.petcare-citas select,
+.petcare-citas textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #D6DCE5;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #17365D;
+    font: inherit;
+}
+.petcare-citas .pc-buscador input {
+    flex: 1;
+    min-width: 200px;
+}
+.petcare-citas .pc-tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+.petcare-citas table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.petcare-citas th {
+    background: #F5F0E7;
+    text-align: left;
+    padding: 13px;
+    font-weight: 700;
+}
+.petcare-citas td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #ECECEC;
+}
+.petcare-citas .pc-estado {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 700;
+}
+.petcare-citas .pc-programada {
+    background: #E8F0FA;
+    color: #234D81;
+}
+.petcare-citas .pc-confirmada {
+    background: #E4F3E8;
+    color: #287A45;
+}
+.petcare-citas .pc-completada {
+    background: #EDE9F8;
+    color: #6046A2;
+}
+.petcare-citas .pc-cancelada {
+    background: #FBE8E6;
+    color: #A23D36;
+}
+.petcare-citas .pc-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+.petcare-citas .pc-campo label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+.petcare-citas .pc-ancho {
+    grid-column: 1 / -1;
+}
+.petcare-citas .pc-error {
+    color: #B63832;
+    margin-top: 6px;
+    font-size: 14px;
+}
+.petcare-citas .pc-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+@media (max-width: 700px) {
+    .petcare-citas .pc-formulario {
+        grid-template-columns: 1fr;
+    }
+    .petcare-citas .pc-tarjeta {
+        padding: 16px;
+    }
+}
+
+/* PETCARE FORMULARIO CITAS V2 */
+.petcare-citas .pc-titulo {
+    font-size: 34px;
+    line-height: 1.25;
+}
+
+.petcare-citas .pc-subtitulo {
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.petcare-citas .pc-campo label {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.petcare-citas .pc-formulario input,
+.petcare-citas .pc-formulario select,
+.petcare-citas .pc-formulario textarea {
+    font-size: 17px;
+    line-height: 1.5;
+    padding: 13px 14px;
+    min-height: 48px;
+}
+
+.petcare-citas .pc-formulario textarea {
+    min-height: 105px;
+}
+
+.petcare-citas .pc-formulario {
+    gap: 22px;
+}
+
+.petcare-citas .pc-boton {
+    font-size: 17px;
+    padding: 13px 20px;
+}
+
+.petcare-citas .pc-error {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+    .petcare-citas .pc-titulo {
+        font-size: 28px;
+    }
+}
+
+
+/* PETCARE 165R.357.9.138 - FORMULARIO BAUHAUS */
+
+.petcare-citas .pc-navegacion {
+    margin: 0 0 18px;
+}
+
+.petcare-citas .pc-volver-bauhaus {
+    background: #19375E;
+    color: #FFFFFF;
+    border: 2px solid #19375E;
+}
+
+.petcare-citas .pc-volver-bauhaus:hover {
+    background: #244C7B;
+    transform: translateY(-2px);
+}
+
+.petcare-citas .pc-guardar-bauhaus {
+    background: #168A80;
+    color: #FFFFFF;
+    border: 2px solid #168A80;
+}
+
+.petcare-citas .pc-guardar-bauhaus:hover {
+    background: #116E66;
+    transform: translateY(-2px);
+}
+
+.petcare-citas .pc-cancelar-bauhaus {
+    background: #FCEDEC;
+    color: #C73532;
+    border: 2px solid #C73532;
+}
+
+.petcare-citas .pc-cancelar-bauhaus:hover {
+    background: #C73532;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.petcare-citas .pc-volver-bauhaus,
+.petcare-citas .pc-guardar-bauhaus,
+.petcare-citas .pc-cancelar-bauhaus {
+    transition: background .2s, color .2s, transform .2s;
+}
+
+.petcare-citas .pc-tarjeta {
+    border-top: 4px solid #E2AE4B;
+    padding: 22px;
+}
+
+.petcare-citas .pc-formulario {
+    gap: 18px 22px;
+}
+
+.petcare-citas .pc-campo label {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.petcare-citas .pc-formulario input,
+.petcare-citas .pc-formulario select,
+.petcare-citas .pc-formulario textarea {
+    font-size: 16px;
+    padding: 11px 13px;
+}
+
+.petcare-citas .pc-formulario textarea {
+    min-height: 82px;
+}
+
+.petcare-citas .pc-acciones {
+    margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .petcare-citas .pc-volver-bauhaus,
+    .petcare-citas .pc-guardar-bauhaus,
+    .petcare-citas .pc-cancelar-bauhaus {
+        transition: none;
+        transform: none;
+    }
+}
+
+
+/* PETCARE 165R.357.9.139 - COMPACTACION FINAL */
+
+.petcare-citas .pc-volver-bauhaus {
+    background: #17354B;
+    border-color: #17354B;
+    color: #FFFFFF;
+}
+
+.petcare-citas .pc-volver-bauhaus:hover {
+    background: #244C63;
+    border-color: #244C63;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(23,53,75,.16);
+}
+
+.petcare-citas .pc-navegacion {
+    margin-top: 12px;
+    margin-bottom: 14px;
+}
+
+.petcare-citas .pc-tarjeta {
+    padding: 18px 22px;
+}
+
+.petcare-citas .pc-formulario {
+    gap: 13px 20px;
+}
+
+.petcare-citas .pc-campo label {
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.petcare-citas .pc-formulario input,
+.petcare-citas .pc-formulario select {
+    min-height: 44px;
+    padding: 9px 12px;
+}
+
+.petcare-citas .pc-formulario textarea {
+    min-height: 72px;
+    padding: 10px 12px;
+}
+
+.petcare-citas .pc-acciones {
+    margin-top: 16px;
+    gap: 12px;
+}
+
+@media (max-width: 700px) {
+    .petcare-citas .pc-tarjeta {
+        padding: 16px;
+    }
+}
+
+
+/* PETCARE 165R.357.9.219 - FORMULARIO COMPACTO */
+
+.pc-citas-compacto {
+    display: block;
+}
+
+.pc-citas-compacto .pc-grupo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e4eaf2;
+    color: #19375E;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.pc-citas-compacto .pc-grupo-titulo:first-child {
+    margin-top: 0;
+}
+
+.pc-citas-compacto .pc-grupo-titulo span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: #19375E;
+    color: white;
+    font-size: 13px;
+}
+
+.pc-citas-compacto .pc-grupo-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+}
+
+.pc-citas-compacto .pc-campo {
+    min-width: 0;
+    margin: 0;
+}
+
+.pc-citas-compacto .pc-campo[hidden] {
+    display: none !important;
+}
+
+.pc-citas-compacto .pc-campo.pc-ancho {
+    grid-column: 1 / -1;
+}
+
+.pc-citas-compacto textarea {
+    min-height: 62px;
+    height: 72px;
+    resize: vertical;
+}
+
+.pc-citas-compacto label {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.pc-citas-compacto input,
+.pc-citas-compacto select,
+.pc-citas-compacto textarea {
+    font-size: 15px;
+}
+
+@media (max-width: 760px) {
+    .pc-citas-compacto .pc-grupo-campos {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PETCARE 165R.357.9.220 - TARJETAS BAUHAUS */
+
+/* Anular la distribución horizontal heredada */
+.pc-formulario.pc-citas-compacto {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    width: 100%;
+}
+
+/* Encabezados de cada sección */
+.pc-formulario.pc-citas-compacto .pc-grupo-titulo {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 16px 0 0 !important;
+    padding: 12px 16px !important;
+    border: none !important;
+    border-radius: 10px 10px 0 0;
+    font-size: 17px !important;
+    font-weight: 700;
+    color: #FFFFFF !important;
+    background: #19375E;
+}
+
+/* Programación: verde petróleo */
+.pc-formulario.pc-citas-compacto
+.pc-grupo-titulo:nth-of-type(3) {
+    background: #168A80;
+}
+
+/* Información adicional: amarillo mostaza */
+.pc-formulario.pc-citas-compacto
+.pc-grupo-titulo:nth-of-type(5) {
+    background: #E2AE4B;
+    color: #19375E !important;
+}
+
+/* Numeración */
+.pc-formulario.pc-citas-compacto .pc-grupo-titulo span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.20);
+    color: inherit;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* Campos dentro de cada tarjeta */
+.pc-formulario.pc-citas-compacto .pc-grupo-campos {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 13px 20px !important;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 12px !important;
+    padding: 17px 18px !important;
+    border: 1px solid #DCE4ED;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    background: #FFFFFF;
+}
+
+/* Campos y etiquetas */
+.pc-formulario.pc-citas-compacto .pc-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin: 0 !important;
+}
+
+.pc-formulario.pc-citas-compacto .pc-campo[hidden] {
+    display: none !important;
+}
+
+.pc-formulario.pc-citas-compacto .pc-campo label {
+    font-size: 15px !important;
+    font-weight: 700;
+    color: #19375E;
+    margin: 0;
+}
+
+.pc-formulario.pc-citas-compacto .pc-campo input,
+.pc-formulario.pc-citas-compacto .pc-campo select,
+.pc-formulario.pc-citas-compacto .pc-campo textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 15px !important;
+}
+
+/* Motivo y observaciones a todo el ancho */
+.pc-formulario.pc-citas-compacto .pc-campo.pc-ancho {
+    grid-column: 1 / -1;
+}
+
+.pc-formulario.pc-citas-compacto textarea {
+    min-height: 65px !important;
+    height: 72px !important;
+    resize: vertical;
+}
+
+/* Primera sección sin espacio superior excesivo */
+.pc-formulario.pc-citas-compacto
+.pc-grupo-titulo:first-child {
+    margin-top: 0 !important;
+}
+
+/* Pantallas pequeñas */
+@media (max-width: 760px) {
+    .pc-formulario.pc-citas-compacto .pc-grupo-campos {
+        grid-template-columns: 1fr !important;
+        padding: 14px !important;
+    }
+}
+
+
+/* PETCARE 165R.357.9.221 - AJUSTE FINAL */
+
+/* Encabezado más compacto */
+.pc-citas-compacto {
+    margin-top: 0 !important;
+}
+
+/* Tarjetas más equilibradas */
+.pc-formulario.pc-citas-compacto .pc-grupo-titulo {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+}
+
+.pc-formulario.pc-citas-compacto .pc-grupo-campos {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+}
+
+/* Ayuda de duración */
+.pc-ayuda-duracion {
+    display: block;
+    margin-top: 5px;
+    color: #168A80;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Mensajes y errores */
+.pc-formulario.pc-citas-compacto .pc-error {
+    font-size: 13px;
+    line-height: 1.35;
+}
+
+/* Botones */
+.pc-acciones {
+    gap: 12px !important;
+}
+
+.pc-acciones .pc-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 15px;
+}
+
+/* Mantener tamaño legible */
+.pc-formulario.pc-citas-compacto input,
+.pc-formulario.pc-citas-compacto select,
+.pc-formulario.pc-citas-compacto textarea {
+    font-size: 15px !important;
+}
+
+</style>
+<style>
+.pc-citas-cabecera,
+.pc-citas-acciones,
+.pc-citas-vistas,
+#pc-citas-busqueda,
+#pc-citas-paginacion {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:18px 0;
+}
+
+.pc-citas-cabecera {
+    justify-content:space-between;
+}
+
+.pc-citas-acciones {
+    justify-content:flex-end;
+    padding-top:20px;
+    border-top:1px solid #ddd8cd;
+}
+
+.pc-citas-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+    margin:24px 0;
+}
+
+.pc-citas-grid label {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    font-weight:600;
+    color:#19375E;
+}
+
+.pc-citas-grid [hidden],
+#pc-citas-paginacion[hidden] {
+    display:none;
+}
+
+.pc-citas-completo {
+    grid-column:1/-1;
+}
+
+.pc-citas-grid input,
+.pc-citas-grid select,
+.pc-citas-grid textarea,
+#pc-citas-busqueda input {
+    width:100%;
+    box-sizing:border-box;
+    padding:12px;
+    border:1px solid #d8d3c8;
+    border-radius:8px;
+    background:#f3f0e7;
+    font:inherit;
+}
+
+#pc-citas-busqueda input {
+    flex:1;
+    min-width:180px;
+}
+
+#pc-citas-panel button,
+.pc-citas-acciones button {
+    padding:12px 18px;
+    border:1px solid #d8d3c8;
+    border-radius:8px;
+    background:#eee9de;
+    color:#19375E;
+    font:inherit;
+    font-weight:600;
+}
+
+#pc-citas-panel .pc-citas-primario,
+.pc-citas-acciones .pc-citas-primario {
+    background:#E2AE4B;
+    border-color:#E2AE4B;
+}
+
+#pc-citas-panel button:disabled,
+.pc-citas-acciones button:disabled {
+    opacity:.55;
+    cursor:not-allowed;
+}
+
+.pc-citas-tabla {
+    width:100%;
+    border-collapse:collapse;
+}
+
+.pc-citas-tabla th,
+.pc-citas-tabla td {
+    padding:14px 10px;
+    text-align:left;
+    border-bottom:1px solid #ded9ce;
+}
+
+.pc-citas-tabla th {
+    background:#19375E;
+    color:white;
+}
+
+@media(max-width:800px) {
+    .pc-citas-grid {
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+</main>
+
+
+        </div>
+
+
+
+
+
+    </div>
+
+
+
+<!-- PETCARE 165R.357.9.227 - ESTILO SUBMENU -->
+<style>
+.pc-menu-estetica {
+    width: 100%;
+}
+.pc-menu-estetica summary {
+    cursor: pointer;
+    list-style: none;
+}
+.pc-menu-estetica summary::-webkit-details-marker {
+    display: none;
+}
+.pc-menu-estetica-sub {
+    margin: 4px 0 8px 22px;
+    padding-left: 12px;
+    border-left: 2px solid #168A80;
+}
+.pc-menu-estetica-sub .nav-link {
+    font-size: 14px;
+    padding: 9px 11px;
+}
+</style>
+
+
+<!-- PETCARE_TREE_PERSISTENCE_V205 -->
+<script>
+(function () {
+    const menu = document.querySelector(".sidebar .pc-tree");
+
+    if (!menu) return;
+
+    const scrollKey = "petcare.tree.scroll.v205";
+    const openKey = "petcare.tree.estetica.v205";
+
+    const estetica = menu.querySelector(".pc-menu-estetica");
+
+    function guardarPosicion() {
+        try {
+            sessionStorage.setItem(
+                scrollKey,
+                String(menu.scrollTop)
+            );
+        } catch (error) {}
+    }
+
+    function restaurarPosicion() {
+        try {
+            const posicion = sessionStorage.getItem(scrollKey);
+
+            if (posicion !== null) {
+                menu.scrollTop = Number(posicion) || 0;
+            }
+        } catch (error) {}
+    }
+
+    if (estetica) {
+        try {
+            const estado = sessionStorage.getItem(openKey);
+
+            if (estetica.querySelector(".nav-link.active")) {
+                estetica.open = true;
+            } else if (estado !== null) {
+                estetica.open = estado === "true";
+            }
+        } catch (error) {}
+
+        estetica.addEventListener("toggle", function () {
+            try {
+                sessionStorage.setItem(
+                    openKey,
+                    String(estetica.open)
+                );
+            } catch (error) {}
+
+            guardarPosicion();
+        });
+    }
+
+    restaurarPosicion();
+
+    requestAnimationFrame(function () {
+        restaurarPosicion();
+    });
+
+    menu.addEventListener(
+        "scroll",
+        guardarPosicion,
+        { passive: true }
+    );
+
+    menu.addEventListener("click", function (event) {
+        if (event.target.closest("a.nav-link")) {
+            guardarPosicion();
+        }
+    });
+
+    window.addEventListener("pagehide", guardarPosicion);
+})();
+</script>
+<!-- FIN PETCARE_TREE_PERSISTENCE_V205 -->
+
+
+
+<!-- PETCARE_TREE_EXPANSION_V213 -->
+<script>
+(function () {
+    const menu = document.querySelector(".sidebar .pc-tree");
+
+    if (!menu) return;
+
+    const scrollKey = "petcare.tree.scroll.v205";
+
+    let posicion = menu.scrollTop;
+
+    try {
+        const guardado = sessionStorage.getItem(scrollKey);
+
+        if (guardado !== null) {
+            posicion = Number(guardado) || 0;
+        }
+    } catch (error) {}
+
+    menu.querySelectorAll(".pc-tree-toggle").forEach(function (boton) {
+
+        const rama = document.getElementById(
+            boton.getAttribute("aria-controls")
+        );
+
+        if (!rama || !rama.querySelector("a.nav-link")) {
+            boton.hidden = true;
+            boton.style.setProperty("display", "none", "important");
+            return;
+        }
+
+        const cabecera = boton.parentElement;
+
+        const padre = cabecera.querySelector(
+            ".nav-link, .pc-tree-heading"
+        );
+
+        const nombre = rama.id.replace("pc-tree-branch-", "");
+        const clave = "petcare.tree.branch." + nombre;
+
+        const titulo = padre.textContent.trim();
+
+        padre.style.paddingRight = "36px";
+
+        let abierto = true;
+
+        try {
+            const estado = sessionStorage.getItem(clave);
+
+            if (estado !== null) {
+                abierto = estado === "true";
+            }
+        } catch (error) {}
+
+        if (rama.querySelector(".nav-link.active")) {
+            abierto = true;
+        }
+
+        function actualizar() {
+            rama.style.setProperty(
+                "display",
+                abierto ? "flex" : "none",
+                "important"
+            );
+
+            boton.setAttribute("aria-expanded", String(abierto));
+
+            boton.setAttribute(
+                "aria-label",
+                (abierto ? "Contraer " : "Expandir ") + titulo
+            );
+
+            boton.title = boton.getAttribute("aria-label");
+
+            boton.querySelector("svg").style.transform =
+                abierto ? "rotate(0deg)" : "rotate(-90deg)";
+
+            boton.style.color =
+                padre.classList.contains("active")
+                ? "#FFFFFF"
+                : "var(--pc-color)";
+        }
+
+        boton.addEventListener("click", function () {
+            abierto = !abierto;
+            actualizar();
+
+            try {
+                sessionStorage.setItem(clave, String(abierto));
+            } catch (error) {}
+        });
+
+        actualizar();
+    });
+
+    menu.scrollTop = posicion;
+
+    requestAnimationFrame(function () {
+        menu.scrollTop = posicion;
+    });
+
+})();
+</script>
+<!-- FIN PETCARE_TREE_EXPANSION_V213 -->
+
+<!-- PETCARE_COLLAPSED_COUNTERS_V216 -->
+<script>
+(function () {
+    const menu = document.querySelector(".sidebar .pc-tree");
+
+    if (!menu) return;
+
+    const ramas = ["acceso", "mascotas", "citas"];
+
+    ramas.forEach(function (nombre) {
+
+        const id = "pc-tree-branch-" + nombre;
+        const rama = document.getElementById(id);
+
+        const boton = menu.querySelector(
+            '.pc-tree-toggle[aria-controls="' + id + '"]'
+        );
+
+        if (!rama || !boton || boton.hidden) return;
+
+        const contador = rama.querySelector(
+            ".pc-tree-counter"
+        );
+
+        if (!contador) return;
+
+        const origen = contador.parentElement;
+
+        const padre = boton.parentElement.querySelector(
+            ".nav-link, .pc-tree-heading"
+        );
+
+        if (!padre) return;
+
+        function sincronizar() {
+
+            const abierto =
+                boton.getAttribute("aria-expanded") === "true";
+
+            if (abierto) {
+                origen.appendChild(contador);
+                contador.classList.remove(
+                    "pc-tree-counter-parent"
+                );
+            } else {
+                padre.appendChild(contador);
+                contador.classList.add(
+                    "pc-tree-counter-parent"
+                );
+            }
+        }
+
+        const observador = new MutationObserver(
+            sincronizar
+        );
+
+        observador.observe(boton, {
+            attributes: true,
+            attributeFilter: ["aria-expanded"]
+        });
+
+        sincronizar();
+    });
+})();
+</script>
+<!-- FIN PETCARE_COLLAPSED_COUNTERS_V216 -->
+
+
+
+
+<!-- PETCARE_TREE_GLOBAL_V214 -->
+
+<style>
+.sidebar .pc-tree-toolbar {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.pc-tree-toolbar > span {
+    white-space: nowrap;
+}
+
+.pc-tree-global-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.sidebar .pc-tree-global-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    margin: 0;
+    background: #FAF7F1;
+    color: #17364B;
+    border: 1px solid #C9C1B4;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms;
+}
+
+.sidebar .pc-tree-global-actions button:hover {
+    background: #17364B;
+    color: white;
+}
+
+.sidebar .pc-tree-global-actions button:focus-visible {
+    outline: 2px solid #147F79;
+    outline-offset: 2px;
+}
+
+.sidebar .pc-tree-global-actions svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.sidebar .pc-tree .pc-estetica-chevron {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-left: auto;
+    color: #7653A2;
+    transform: none !important;
+}
+
+.sidebar .pc-tree .pc-estetica-chevron::after {
+    content: none !important;
+}
+
+.sidebar .pc-tree .pc-estetica-chevron svg {
+    width: 17px;
+    height: 17px;
+    fill: none !important;
+    stroke: currentColor !important;
+    transform: rotate(-90deg);
+}
+
+.sidebar .pc-tree .pc-menu-estetica[open]
+.pc-estetica-chevron svg {
+    transform: rotate(0deg);
+}
+</style>
+
+<script>
+(function () {
+    const menu = document.querySelector(".sidebar .pc-tree");
+    if (!menu) return;
+
+    const estetica = menu.querySelector(".pc-menu-estetica");
+
+    if (estetica) {
+        const flecha = estetica.querySelector(
+            'summary > span[aria-hidden="true"]:last-child'
+        );
+
+        if (flecha) {
+            flecha.classList.add("pc-estetica-chevron");
+            flecha.innerHTML = `
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2.2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                </svg>`;
+        }
+    }
+
+    function cambiar(abrir) {
+        const posicion = menu.scrollTop;
+
+        menu.querySelectorAll(".pc-tree-toggle")
+            .forEach(function (boton) {
+                if (boton.hidden) return;
+
+                const abierto =
+                    boton.getAttribute("aria-expanded") === "true";
+
+                if (abierto !== abrir) {
+                    boton.click();
+                }
+            });
+
+        if (estetica) {
+            estetica.open = abrir;
+
+            try {
+                sessionStorage.setItem(
+                    "petcare.tree.estetica.v205",
+                    String(abrir)
+                );
+            } catch (error) {}
+        }
+
+        menu.scrollTop = Math.min(
+            posicion,
+            Math.max(0, menu.scrollHeight - menu.clientHeight)
+        );
+
+        try {
+            sessionStorage.setItem(
+                "petcare.tree.scroll.v205",
+                String(menu.scrollTop)
+            );
+        } catch (error) {}
+    }
+
+    document.getElementById("pc-expand-all")
+        .addEventListener("click", () => cambiar(true));
+
+    document.getElementById("pc-collapse-all")
+        .addEventListener("click", () => cambiar(false));
+
+})();
+</script>
+
+<!-- FIN PETCARE_TREE_GLOBAL_V214 -->
+
+
+
+
+
+<!-- PETCARE_FRONTEND_PREVIEW_V1311 -->
+<script>
+document.addEventListener("click", function (event) {
+    if (event.target.closest("a[data-petcare-route][aria-disabled=true]")) {
+        event.preventDefault();
+    }
+});
+document.addEventListener("submit", function (event) {
+    event.preventDefault();
+});
+</script>
+
+
+<!-- PETCARE_SHELL_INTEGRACION_V1353 -->
+
+
+
+<script src="../js/petcare-api.js?v=1.3.42"></script>
+
+<!-- PETCARE_TUTORES_INTEGRACION_V1373 -->
+
+
+
+
+
+
+<!-- PETCARE_DASHBOARD_INTEGRACION_V1359 -->
+
+
+
+
+
+<!-- Activacion pendiente de conexion HTTP real -->
+<!-- PETCARE_MASCOTAS_LISTA_HTML_V13124 -->
+
+
+
+
+
+
+<script src="../js/petcare-citas-independiente.js?v=1.3.166"></script>
+<script src="../js/petcare-validaciones.js?v=1.3.161"></script>
+<script src="../js/petcare-shell.js?v=1.3.155" id="pc-shell-controller"></script>
+<script src="../js/petcare-arbol.js?v=1.3.156"></script>
+</body>
+
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
