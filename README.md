@@ -1,78 +1,110 @@
-# PetCare
+# PetCare - Sistema de Gestion Veterinaria
 
-Sistema de gesti?n veterinaria desarrollado con Python y Django.
+## Evaluacion EVA4
 
-## Descripci?n
+Sistema web de gestion veterinaria desarrollado
+para un entorno academico INACAP.
 
-PetCare es una aplicaci?n web orientada a la administraci?n de
-informaci?n y procesos de atenci?n veterinaria.
+## Arquitectura
 
-## M?dulos del sistema
+- Frontend independiente: HTML, CSS y JavaScript.
+- Backend: Python, Django y Django REST Framework.
+- Servidores EC2 independientes.
+- Nginx y Gunicorn.
+- PostgreSQL 16.16 en Amazon RDS.
+- Amazon S3 para almacenamiento documental.
+- Amazon API Gateway HTTP API.
+- Amazon CloudWatch para monitorizacion.
 
-- Cuentas y autenticaci?n de usuarios.
-- Gesti?n de tutores.
-- Registro y administraci?n de mascotas.
-- Gesti?n de veterinarios.
-- Administraci?n de citas veterinarias.
-- Solicitudes de citas y seguimiento de estados.
-- Configuraci?n de horarios.
-- Historial cl?nico veterinario.
-- Panel de administraci?n Django personalizado.
+## API REST
 
-## Tecnolog?as
+Recursos principales:
 
-- Python
-- Django
-- PostgreSQL
-- HTML y CSS
-- JavaScript
-- Git y GitHub
+- /api/v1/tutores/
+- /api/v1/mascotas/
+- /api/v1/veterinarios/
+- /api/v1/citas/
+- /api/v1/documentos/
 
-## Instalaci?n local
+Autenticacion JWT:
 
-1. Clonar el repositorio.
-2. Crear un entorno virtual de Python.
-3. Instalar las dependencias:
+- /api/v1/auth/token/
+- /api/v1/auth/token/refresh/
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+Las operaciones requieren autenticacion y permisos
+segun el recurso correspondiente.
 
-4. Crear un archivo `.env` a partir de `.env.example`.
-5. Configurar las credenciales de PostgreSQL y una clave
-   `SECRET_KEY` segura.
-6. Aplicar las migraciones:
+## Seguridad
 
-   ```bash
-   python manage.py migrate
-   ```
+- Comunicacion HTTPS.
+- Certificados TLS.
+- Hashing PBKDF2-SHA256.
+- Conexion cifrada a PostgreSQL.
+- RDS privado y cifrado.
+- S3 privado con cifrado SSE-S3.
+- Rate Limiting en API Gateway:
+  2 solicitudes por segundo y burst de 5.
+- Credenciales fuera del repositorio.
 
-7. Ejecutar el servidor local:
+## Monitorizacion y respaldos
 
-   ```bash
-   python manage.py runserver
-   ```
+- CloudWatch: CPUUtilization.
+- Alarma EC2 con umbral del 80%.
+- Respaldos automaticos RDS de 7 dias.
+- Snapshot manual de RDS.
 
-## Configuraci?n y seguridad
+## Evidencias de evaluacion
 
-El archivo `.env` contiene variables privadas y no debe
-incorporarse al repositorio.
+- CRUD REST: 16 comprobaciones internas aprobadas.
+- Autenticacion JWT y renovacion de tokens.
+- Persistencia desde Frontend hasta RDS.
+- Carga y descarga de documentos S3.
+- Rate Limiting comprobado mediante HTTP 429.
+- SonarQube: Quality Gate Passed en codigo local.
+- OWASP ZAP 2.17.1: analisis pasivo no autenticado.
 
-Los respaldos, el entorno virtual, los archivos temporales
-y las bases de datos locales tambi?n est?n excluidos.
+## Limitaciones
 
-El modo DEBUG debe permanecer desactivado en producci?n.
+El analisis SonarQube corresponde al codigo local.
+El analisis DAST corresponde al despliegue AWS.
 
-## Estado del proyecto
+ZAP identifico 8 categorias de alertas:
+3 medias, 2 bajas y 3 informativas.
+No se detectaron alertas altas en el alcance analizado.
 
-Versi?n de desarrollo estable para respaldo y control de versiones.
+Los hallazgos pendientes se documentan como
+recomendaciones de mejora.
 
-La comprobaci?n `python manage.py check` se ejecut?
-satisfactoriamente el 1 de noviembre de 2026.
+Las direcciones IP publicas de AWS Academy
+pueden cambiar al reiniciar el laboratorio.
 
-El sistema no se presenta como despliegue de producci?n
-ni como soluci?n sometida a pruebas integrales.
+El sistema corresponde a un despliegue academico,
+no a una certificacion integral de seguridad.
 
-## Licencia
+## Instalacion Backend
 
-Pendiente de definir.
+Desde el directorio backend:
+
+    python -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+
+Configurar las variables de entorno y PostgreSQL
+antes de ejecutar:
+
+    python manage.py migrate
+    python manage.py check
+
+No publicar archivos .env, claves, tokens,
+credenciales ni respaldos de bases de datos.
+
+## Control de versiones
+
+Repositorio:
+https://github.com/drawiniano2/PetCare
+
+Rama:
+feature/eva4-rest-jwt
+
+Fecha de cierre academico:
+11 de diciembre de 2026.

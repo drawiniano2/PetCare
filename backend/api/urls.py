@@ -163,3 +163,28 @@ urlpatterns += [
 ]
 
 # FIN PETCARE_LOGOUT_ROUTING_V1331
+
+
+# PETCARE_S3_ROUTES_V144
+
+from django.conf import settings
+
+if "documentos" in settings.STORAGES:
+
+    from api.documentos_views import (
+        DocumentoCrearView,
+        DocumentoDescargarView,
+    )
+
+    urlpatterns += [
+        path(
+            "documentos/",
+            DocumentoCrearView.as_view(),
+            name="documento_crear",
+        ),
+        path(
+            "documentos/<uuid:documento_id>/",
+            DocumentoDescargarView.as_view(),
+            name="documento_descargar",
+        ),
+    ]
